@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>School Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>School Dashboard</h2>
+
+<div class="card">
+    <input id="competitionName" placeholder="Competition Name">
+    <button onclick="createCompetition()">Create Competition</button>
+
+    <h3>Competitions</h3>
+    <ul id="competitionList"></ul>
+
+    <a href="home.html">Logout</a>
+</div>
+
+<script src="script.js"></script>
+<script>loadCompetitions();</script>
+
+</body>
+</html>
