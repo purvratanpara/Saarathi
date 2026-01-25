@@ -1,25 +1,53 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>School Dashboard</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Dashboard - CompeteHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
+    <div class="dashboard-header">
+        <h2>&#127979; School Dashboard</h2>
+        <p>Create and manage your competitions</p>
+    </div>
+    
+    <div class="dashboard-stats">
+        <div class="dashboard-stat">
+            <div class="dashboard-stat-number" id="totalCompetitions">0</div>
+            <div class="dashboard-stat-label">Total Competitions</div>
+        </div>
+        <div class="dashboard-stat">
+            <div class="dashboard-stat-number" id="activeCompetitions">0</div>
+            <div class="dashboard-stat-label">Active</div>
+        </div>
+        <div class="dashboard-stat">
+            <div class="dashboard-stat-number" id="totalSubmissions">0</div>
+            <div class="dashboard-stat-label">Total Submissions</div>
+        </div>
+    </div>
 
-<h2>School Dashboard</h2>
+    <div class="card">
+        <h3>Create New Competition</h3>
+        <input id="competitionName" placeholder="Competition Name" required>
+        <textarea id="competitionDesc" placeholder="Description (optional)" rows="3"></textarea>
+        <input id="competitionDeadline" type="date" placeholder="Deadline">
+        <button onclick="createCompetition()">Create Competition</button>
 
-<div class="card">
-    <input id="competitionName" placeholder="Competition Name">
-    <button onclick="createCompetition()">Create Competition</button>
+        <h3 style="margin-top: 2rem;">Your Competitions</h3>
+        <ul id="competitionList" class="competition-list"></ul>
 
-    <h3>Competitions</h3>
-    <ul id="competitionList"></ul>
+        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+            <a href="leaderboard.html">View Leaderboard</a>
+            <a href="index.html" onclick="logout()" style="background: #ef4444; color: white;">Logout</a>
+        </div>
+    </div>
 
-    <a href="home.html">Logout</a>
-</div>
-
-<script src="script.js"></script>
-<script>loadCompetitions();</script>
-
+    <script src="script.js"></script>
+    <script>
+        loadCompetitions();
+        updateSchoolStats();
+    </script>
 </body>
 </html>
