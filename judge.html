@@ -10,7 +10,7 @@
 <body>
     <div class="dashboard-header">
         <h2>&#9878; Judge Dashboard</h2>
-        <p>Review submissions and provide feedback</p>
+        <p>Review submissions, view uploaded files, and provide feedback</p>
     </div>
     
     <div class="dashboard-stats">
@@ -29,20 +29,33 @@
     </div>
 
     <div class="card">
+        <div class="judge-instructions">
+            <h4>How to Review Submissions:</h4>
+            <ol>
+                <li>Click <strong>"View File"</strong> to see the student's uploaded work</li>
+                <li>Review the project carefully</li>
+                <li>Enter a score from 0 to 100</li>
+                <li>Provide constructive feedback</li>
+                <li>Click "Submit Review"</li>
+            </ol>
+        </div>
+        
         <div id="submissionList">
-            <!-- Submissions will be loaded here -->
+            <p class="empty-message">Loading submissions...</p>
         </div>
 
-        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
-            <a href="winner.html">View Winner</a>
-            <a href="leaderboard.html">Leaderboard</a>
-            <a href="index.html" onclick="logout()" style="background: #ef4444; color: white;">Logout</a>
+        <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="winner.html" class="btn-link">View Winner</a>
+            <a href="leaderboard.html" class="btn-link">Leaderboard</a>
+            <a href="index.html" onclick="logout(); return false;" class="btn-link btn-logout">Logout</a>
         </div>
     </div>
 
     <script src="script.js"></script>
     <script>
-        loadSubmissionsForJudge();
+        if (checkAuth('judge')) {
+            loadSubmissionsForJudge();
+        }
     </script>
 </body>
 </html>
