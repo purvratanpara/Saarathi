@@ -1,14 +1,41 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Winner</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winner - CompeteHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body onload="loadWinner()">
+<body>
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">&#127942;</span>
+                <span class="logo-text">CompeteHub</span>
+            </a>
+            <div class="nav-buttons">
+                <a href="index.html" class="btn btn-outline">Home</a>
+            </div>
+        </div>
+    </nav>
 
-<h2>Winner Announcement</h2>
-<div id="winnerBox" class="card"></div>
+    <div style="padding-top: 100px;">
+        <div class="card" style="max-width: 600px;">
+            <h2 style="text-align: center;">&#127881; Winner Announcement</h2>
+            <div id="winnerBox">
+                <!-- Winner will be loaded here -->
+            </div>
+            
+            <div style="margin-top: 2rem; text-align: center;">
+                <a href="leaderboard.html" style="display: inline-block;">View Full Leaderboard</a>
+            </div>
+        </div>
+    </div>
 
-<script src="script.js"></script>
+    <script src="script.js"></script>
+    <script>
+        loadWinner();
+    </script>
 </body>
 </html>
