@@ -13,19 +13,54 @@
         <h2>School Portal</h2>
         <p>Manage competitions and track student participation</p>
         
-        <div class="demo-info">
-            <strong>Demo Credentials:</strong><br>
-            Email: <code>school@gmail.com</code><br>
-            Password: <code>1234</code>
+        <div class="auth-tabs">
+            <button class="auth-tab active" onclick="showTab('login')">Login</button>
+            <button class="auth-tab" onclick="showTab('signup')">Sign Up</button>
         </div>
         
-        <input type="email" id="email" placeholder="Email Address" autocomplete="email">
-        <input type="password" id="password" placeholder="Password" autocomplete="current-password">
-        <button onclick="loginSchool()">Login to School Dashboard</button>
+        <form id="loginForm" onsubmit="return handleSchoolLogin(event)">
+            <input type="email" id="loginEmail" placeholder="Email Address" autocomplete="email" required>
+            <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required>
+            <button type="submit">Login to Dashboard</button>
+        </form>
+        
+        <form id="signupForm" style="display: none;" onsubmit="return handleSchoolSignup(event)">
+            <input type="text" id="signupName" placeholder="School / Organization Name" required>
+            <input type="email" id="signupEmail" placeholder="Official Email Address" autocomplete="email" required>
+            <input type="password" id="signupPassword" placeholder="Password (min 4 characters)" minlength="4" required>
+            <input type="password" id="signupConfirm" placeholder="Confirm Password" required>
+            <button type="submit">Register School</button>
+        </form>
         
         <a href="index.html" class="back-link">&larr; Back to Home</a>
     </div>
 
     <script src="script.js"></script>
+    <script>
+        function showTab(tab) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`.auth-tab:${tab === 'login' ? 'first-child' : 'last-child'}`).classList.add('active');
+            document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+            document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
+        }
+        
+        function handleSchoolLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            loginUser(email, password, 'school');
+            return false;
+        }
+        
+        function handleSchoolSignup(e) {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirm = document.getElementById('signupConfirm').value;
+            signupUser(name, email, password, confirm, 'school');
+            return false;
+        }
+    </script>
 </body>
 </html>
