@@ -1,19 +1,31 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>School Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Login - CompeteHub</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="login-page">
+    <div class="login-card">
+        <div class="login-icon">&#127979;</div>
+        <h2>School Portal</h2>
+        <p>Manage competitions and track student participation</p>
+        
+        <div class="demo-info">
+            <strong>Demo Credentials:</strong><br>
+            Email: <code>school@demo.com</code><br>
+            Password: <code>1234</code>
+        </div>
+        
+        <input type="email" id="email" placeholder="Email Address" autocomplete="email">
+        <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+        <button onclick="loginSchool()">Login to School Dashboard</button>
+        
+        <a href="index.html" class="back-link">&larr; Back to Home</a>
+    </div>
 
-<h2>School Login</h2>
-
-<div class="card">
-    <input type="text" id="email" placeholder="Email">
-    <input type="password" id="password" placeholder="Password">
-    <button onclick="loginSchool()">Login</button>
-</div>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
