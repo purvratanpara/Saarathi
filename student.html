@@ -1,24 +1,59 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Student Dashboard</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - CompeteHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body onload="loadCompetitionsForStudent()">
+<body>
+    <div class="dashboard-header">
+        <h2>&#127891; Student Dashboard</h2>
+        <p>Submit projects and track your progress</p>
+    </div>
+    
+    <div class="dashboard-stats">
+        <div class="dashboard-stat">
+            <div class="dashboard-stat-number" id="totalSubmissions">0</div>
+            <div class="dashboard-stat-label">My Submissions</div>
+        </div>
+        <div class="dashboard-stat">
+            <div class="dashboard-stat-number" id="reviewedSubmissions">0</div>
+            <div class="dashboard-stat-label">Reviewed</div>
+        </div>
+        <div class="dashboard-stat">
+            <div class="dashboard-stat-number" id="averageScore">0</div>
+            <div class="dashboard-stat-label">Avg Score</div>
+        </div>
+    </div>
 
-<h2>Student Dashboard</h2>
+    <div class="card">
+        <h3>Submit a Project</h3>
+        <input id="studentName" placeholder="Your Name / Team Name" required>
+        <select id="competitionSelect">
+            <option value="">-- Select Competition --</option>
+        </select>
+        <input id="projectTitle" placeholder="Project Title" required>
+        <textarea id="projectDesc" placeholder="Brief description of your project (optional)" rows="3"></textarea>
+        <input type="file" id="projectFile" accept=".pdf,.doc,.docx,.zip,.rar">
+        <button onclick="submitProject()">Submit Project</button>
+    </div>
+    
+    <div class="card" id="mySubmissions">
+        <!-- My submissions will be loaded here -->
+    </div>
 
-<div class="card">
-    <input id="studentName" placeholder="Student / Team Name">
-    <select id="competitionSelect"></select>
-    <input id="projectTitle" placeholder="Project Title">
-    <input type="file" id="projectFile">
-    <button onclick="submitProject()">Submit Project</button>
+    <div class="card">
+        <div style="display: flex; gap: 1rem;">
+            <a href="leaderboard.html">View Leaderboard</a>
+            <a href="index.html" onclick="logout()" style="background: #ef4444; color: white;">Logout</a>
+        </div>
+    </div>
 
-    <a href="leaderboard.html">Leaderboard</a>
-    <a href="home.html">Logout</a>
-</div>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
+    <script>
+        loadCompetitionsForStudent();
+    </script>
 </body>
 </html>
