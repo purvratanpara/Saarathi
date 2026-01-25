@@ -36,24 +36,36 @@
         </select>
         <input id="projectTitle" placeholder="Project Title" required>
         <textarea id="projectDesc" placeholder="Brief description of your project (optional)" rows="3"></textarea>
-        <input type="file" id="projectFile" accept=".pdf,.doc,.docx,.zip,.rar">
+        <div class="file-upload-section">
+            <label for="projectFile"><strong>Upload Project File:</strong></label>
+            <input type="file" id="projectFile" accept=".pdf,.doc,.docx,.zip,.rar,.txt,.png,.jpg,.jpeg,.gif,.ppt,.pptx,.xls,.xlsx">
+            <small style="color: #6b7280; display: block; margin-top: 0.5rem;">Supported: PDF, DOC, DOCX, ZIP, RAR, TXT, Images, PPT, Excel</small>
+        </div>
         <button onclick="submitProject()">Submit Project</button>
     </div>
     
     <div class="card" id="mySubmissions">
-        <!-- My submissions will be loaded here -->
+        <h3>My Submissions</h3>
+        <p class="empty-message">Loading...</p>
     </div>
 
     <div class="card">
-        <div style="display: flex; gap: 1rem;">
-            <a href="leaderboard.html">View Leaderboard</a>
-            <a href="index.html" onclick="logout()" style="background: #ef4444; color: white;">Logout</a>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="leaderboard.html" class="btn-link">View Leaderboard</a>
+            <a href="index.html" onclick="logout(); return false;" class="btn-link btn-logout">Logout</a>
         </div>
     </div>
 
     <script src="script.js"></script>
     <script>
-        loadCompetitionsForStudent();
+        if (checkAuth('student')) {
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('studentName').value = user.name;
+                document.getElementById('studentName').placeholder = user.name;
+            }
+            loadCompetitionsForStudent();
+        }
     </script>
 </body>
 </html>
