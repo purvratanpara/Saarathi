@@ -32,22 +32,33 @@
         <h3>Create New Competition</h3>
         <input id="competitionName" placeholder="Competition Name" required>
         <textarea id="competitionDesc" placeholder="Description (optional)" rows="3"></textarea>
-        <input id="competitionDeadline" type="date" placeholder="Deadline">
+        <div class="date-input-section">
+            <label for="competitionDeadline"><strong>Deadline:</strong></label>
+            <input id="competitionDeadline" type="date" required>
+        </div>
         <button onclick="createCompetition()">Create Competition</button>
 
         <h3 style="margin-top: 2rem;">Your Competitions</h3>
-        <ul id="competitionList" class="competition-list"></ul>
+        <ul id="competitionList" class="competition-list">
+            <p class="empty-message">Loading...</p>
+        </ul>
 
-        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
-            <a href="leaderboard.html">View Leaderboard</a>
-            <a href="index.html" onclick="logout()" style="background: #ef4444; color: white;">Logout</a>
+        <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="leaderboard.html" class="btn-link">View Leaderboard</a>
+            <a href="index.html" onclick="logout(); return false;" class="btn-link btn-logout">Logout</a>
         </div>
     </div>
 
     <script src="script.js"></script>
     <script>
-        loadCompetitions();
-        updateSchoolStats();
+        if (checkAuth('school')) {
+            loadCompetitions();
+            updateSchoolStats();
+            
+            const deadlineInput = document.getElementById('competitionDeadline');
+            const today = new Date().toISOString().split('T')[0];
+            deadlineInput.min = today;
+        }
     </script>
 </body>
 </html>
