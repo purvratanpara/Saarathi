@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Winner - CompeteHub</title>
+    <title>Winner Announcement - CompeteHub</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
@@ -15,7 +15,8 @@
                 <span class="logo-text">CompeteHub</span>
             </a>
             <div class="nav-buttons">
-                <a href="index.html" class="btn btn-outline">Home</a>
+                <a href="leaderboard.html" class="btn btn-outline">Leaderboard</a>
+                <a href="index.html" class="btn btn-primary">Home</a>
             </div>
         </div>
     </nav>
@@ -24,11 +25,12 @@
         <div class="card" style="max-width: 600px;">
             <h2 style="text-align: center;">&#127881; Winner Announcement</h2>
             <div id="winnerBox">
-                <!-- Winner will be loaded here -->
+                <p class="empty-message">Loading...</p>
             </div>
             
-            <div style="margin-top: 2rem; text-align: center;">
-                <a href="leaderboard.html" style="display: inline-block;">View Full Leaderboard</a>
+            <div style="margin-top: 2rem; text-align: center; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="leaderboard.html" class="btn-link">View Full Leaderboard</a>
+                <a href="index.html" class="btn-link">Back to Home</a>
             </div>
         </div>
     </div>
@@ -36,6 +38,7 @@
     <script src="script.js"></script>
     <script>
         loadWinner();
+        setInterval(loadWinner, 5000);
     </script>
 </body>
 </html>
