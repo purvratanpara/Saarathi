@@ -1,18 +1,48 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Judge Dashboard</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judge Dashboard - CompeteHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body onload="loadSubmissionsForJudge()">
+<body>
+    <div class="dashboard-header">
+        <h2>&#9878; Judge Dashboard</h2>
+        <p>Review submissions and provide feedback</p>
+    </div>
+    
+    <div class="dashboard-stats">
+        <div class="dashboard-stat">
+            <div class="dashboard-stat-number" id="pendingReviews">0</div>
+            <div class="dashboard-stat-label">Pending Reviews</div>
+        </div>
+        <div class="dashboard-stat">
+            <div class="dashboard-stat-number" id="completedReviews">0</div>
+            <div class="dashboard-stat-label">Completed</div>
+        </div>
+        <div class="dashboard-stat">
+            <div class="dashboard-stat-number" id="totalSubmissions">0</div>
+            <div class="dashboard-stat-label">Total Submissions</div>
+        </div>
+    </div>
 
-<h2>Judge Dashboard</h2>
+    <div class="card">
+        <div id="submissionList">
+            <!-- Submissions will be loaded here -->
+        </div>
 
-<div id="submissionList" class="card"></div>
+        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+            <a href="winner.html">View Winner</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="index.html" onclick="logout()" style="background: #ef4444; color: white;">Logout</a>
+        </div>
+    </div>
 
-
-<a href="winner.html">View Winner</a>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
+    <script>
+        loadSubmissionsForJudge();
+    </script>
 </body>
 </html>
