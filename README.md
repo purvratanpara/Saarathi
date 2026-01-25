@@ -89,16 +89,16 @@ Animated statistics counter
 
 CompeteHub/
 │
-├── index.html          # Landing page
-├── style.css           # Global styles & animations
-├── script.js           # JS logic & interactions
+├── index.html          # Landing page <br>
+├── style.css           # Global styles & animations <br>
+├── script.js           # JS logic & interactions <br>
 │
-├── login-student.html  # Student login page
-├── login-school.html   # School login page
-├── login-judge.html    # Judge login page
-├── leaderboard.html   # Leaderboard view
+├── login-student.html  # Student login page<br>
+├── login-school.html   # School login page<br>
+├── login-judge.html    # Judge login page<br>
+├── leaderboard.html   # Leaderboard view<br>
 │
-└── README.md           # Project documentation
+└── README.md           # Project documentation<br>
 
 
 ---
