@@ -1041,3 +1041,403 @@ button:hover {
 .back-link:hover {
     color: var(--primary);
 }
+
+/* ========== ADDITIONAL STYLES FOR AUTH & FILE SYSTEM ========== */
+.btn-link {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: var(--gradient);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-logout {
+    background: var(--danger) !important;
+}
+
+.btn-logout:hover {
+    background: #dc2626 !important;
+}
+
+/* Live Indicator */
+.live-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.875rem;
+    margin: 0 auto 2rem;
+    width: fit-content;
+}
+
+.live-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--danger);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1.2);
+    }
+}
+
+/* File Actions */
+.file-actions {
+    margin: 1rem 0;
+    padding: 1rem;
+    background: var(--gray-100);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.file-actions p {
+    margin: 0;
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Judge Instructions */
+.judge-instructions {
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%);
+    border: 1px solid rgba(79, 70, 229, 0.2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.judge-instructions h4 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.judge-instructions ol {
+    margin: 0;
+    padding-left: 1.5rem;
+    color: var(--gray-600);
+}
+
+.judge-instructions li {
+    margin-bottom: 0.5rem;
+}
+
+/* Date Input Section */
+.date-input-section {
+    margin-bottom: 1rem;
+}
+
+.date-input-section label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--gray-700);
+}
+
+/* File Upload Section */
+.file-upload-section {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: var(--gray-100);
+    border-radius: 8px;
+    border: 2px dashed var(--gray-300);
+}
+
+.file-upload-section label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--gray-700);
+}
+
+.file-upload-section input[type="file"] {
+    margin-top: 0.5rem;
+}
+
+/* Competition Description */
+.competition-desc {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--gray-500);
+    margin-top: 0.25rem;
+}
+
+/* Review Section Header */
+.review-section {
+    margin-top: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--gray-200);
+}
+
+.review-section h3 {
+    color: var(--dark);
+}
+
+/* Leaderboard Header Section */
+.leaderboard-header-section {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* User Welcome Badge */
+.user-welcome {
+    background: var(--gradient);
+    color: var(--white);
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+}
+
+/* Enhanced Form Styling */
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.login-card input[type="text"],
+.login-card input[type="email"],
+.login-card input[type="password"] {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 2px solid var(--gray-200);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.login-card input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.login-card button[type="submit"] {
+    background: var(--gradient);
+    color: var(--white);
+    border: none;
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.login-card button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Auth Tabs */
+.auth-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid var(--primary);
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    color: var(--primary);
+    font-size: 0.95rem;
+}
+
+.auth-tab.active {
+    background: var(--gradient);
+    color: var(--white);
+}
+
+.auth-tab:hover:not(.active) {
+    background: rgba(79, 70, 229, 0.1);
+}
+
+/* Enhanced Leaderboard Table */
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.leaderboard-table th {
+    background: var(--gradient);
+    color: var(--white);
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+}
+
+.leaderboard-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.leaderboard-table tr:hover {
+    background: var(--gray-100);
+}
+
+.leaderboard-table .rank-1 {
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.leaderboard-table .rank-2 {
+    background: rgba(192, 192, 192, 0.1);
+}
+
+.leaderboard-table .rank-3 {
+    background: rgba(205, 127, 50, 0.1);
+}
+
+.medal {
+    font-size: 1.5rem;
+    margin-right: 0.5rem;
+}
+
+/* Winner Card Enhancement */
+.winner-card {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 193, 7, 0.05) 100%);
+    border-radius: 16px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.winner-trophy {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.winner-title {
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+.winner-name {
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.winner-project {
+    font-size: 1.25rem;
+    color: var(--gray-600);
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+.winner-score {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--success);
+    margin-bottom: 0.5rem;
+}
+
+.winner-competition {
+    color: var(--gray-500);
+}
+
+/* Runners Up */
+.runners-up {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--gray-200);
+}
+
+.runners-up h4 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--gray-600);
+}
+
+.runner-up-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: var(--gray-100);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.runner-rank {
+    font-weight: 700;
+    color: var(--primary);
+    min-width: 40px;
+}
+
+.runner-name {
+    flex: 1;
+    font-weight: 500;
+}
+
+.runner-score {
+    font-weight: 700;
+    color: var(--success);
+}
+
+/* Mobile Responsive for new elements */
+@media (max-width: 768px) {
+    .file-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .leaderboard-table {
+        font-size: 0.85rem;
+    }
+    
+    .leaderboard-table th,
+    .leaderboard-table td {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .winner-name {
+        font-size: 1.5rem;
+    }
+    
+    .winner-trophy {
+        font-size: 3rem;
+    }
+}
