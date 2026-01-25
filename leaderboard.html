@@ -1,14 +1,47 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Leaderboard</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - CompeteHub</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body onload="loadLeaderboard()">
+<body>
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">&#127942;</span>
+                <span class="logo-text">CompeteHub</span>
+            </a>
+            <div class="nav-buttons">
+                <a href="index.html" class="btn btn-outline">Home</a>
+            </div>
+        </div>
+    </nav>
 
-<h2>Leaderboard</h2>
-<ol id="leaderboardList" class="card"></ol>
+    <div style="padding-top: 100px;">
+        <div class="card" style="max-width: 900px;">
+            <h2 style="text-align: center; margin-bottom: 0.5rem;">
+                &#127942; Global Leaderboard
+            </h2>
+            <p style="text-align: center; color: var(--gray-500); margin-bottom: 2rem;">
+                Top performers across all competitions
+            </p>
+            
+            <div id="leaderboardList">
+                <!-- Leaderboard will be loaded here -->
+            </div>
+            
+            <div style="margin-top: 2rem; text-align: center;">
+                <a href="winner.html" style="display: inline-block;">View Current Winner</a>
+            </div>
+        </div>
+    </div>
 
-<script src="script.js"></script>
+    <script src="script.js"></script>
+    <script>
+        loadLeaderboard();
+    </script>
 </body>
 </html>
