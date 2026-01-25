@@ -28,7 +28,7 @@ function loginSchool() {
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
     
-    if (email === "school@demo.com" && password === "1234") {
+    if (email === "school@gmail.com" && password === "1234") {
         sessionStorage.setItem("currentUser", JSON.stringify({ type: "school", email }));
         location.href = "school.html";
     } else {
@@ -40,7 +40,7 @@ function loginStudent() {
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
     
-    if (email === "student@demo.com" && password === "1234") {
+    if (email === "student@gmail.com" && password === "1234") {
         sessionStorage.setItem("currentUser", JSON.stringify({ type: "student", email }));
         location.href = "student.html";
     } else {
@@ -52,7 +52,7 @@ function loginJudge() {
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
     
-    if (email === "judge@demo.com" && password === "1234") {
+    if (email === "judge@gmail.com" && password === "1234") {
         sessionStorage.setItem("currentUser", JSON.stringify({ type: "judge", email }));
         location.href = "judge.html";
     } else {
