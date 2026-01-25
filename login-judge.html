@@ -1,19 +1,31 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Judge Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judge Login - CompeteHub</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="login-page">
+    <div class="login-card">
+        <div class="login-icon">&#9878;</div>
+        <h2>Judge Portal</h2>
+        <p>Review submissions and provide valuable feedback</p>
+        
+        <div class="demo-info">
+            <strong>Demo Credentials:</strong><br>
+            Email: <code>judge@demo.com</code><br>
+            Password: <code>1234</code>
+        </div>
+        
+        <input type="email" id="email" placeholder="Email Address" autocomplete="email">
+        <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+        <button onclick="loginJudge()">Login to Judge Dashboard</button>
+        
+        <a href="index.html" class="back-link">&larr; Back to Home</a>
+    </div>
 
-<h2>Judge Login</h2>
-
-<div class="card">
-    <input type="text" id="email" placeholder="Email">
-    <input type="password" id="password" placeholder="Password">
-    <button onclick="loginJudge()">Login</button>
-</div>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
