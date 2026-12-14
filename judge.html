@@ -1,61 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Judge Dashboard - CompeteHub</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
-    <div class="dashboard-header">
-        <h2>&#9878; Judge Dashboard</h2>
-        <p>Review submissions, view uploaded files, and provide feedback</p>
-    </div>
-    
-    <div class="dashboard-stats">
-        <div class="dashboard-stat">
-            <div class="dashboard-stat-number" id="pendingReviews">0</div>
-            <div class="dashboard-stat-label">Pending Reviews</div>
-        </div>
-        <div class="dashboard-stat">
-            <div class="dashboard-stat-number" id="completedReviews">0</div>
-            <div class="dashboard-stat-label">Completed</div>
-        </div>
-        <div class="dashboard-stat">
-            <div class="dashboard-stat-number" id="totalSubmissions">0</div>
-            <div class="dashboard-stat-label">Total Submissions</div>
-        </div>
-    </div>
-
-    <div class="card">
-        <div class="judge-instructions">
-            <h4>How to Review Submissions:</h4>
-            <ol>
-                <li>Click <strong>"View File"</strong> to see the student's uploaded work</li>
-                <li>Review the project carefully</li>
-                <li>Enter a score from 0 to 100</li>
-                <li>Provide constructive feedback</li>
-                <li>Click "Submit Review"</li>
-            </ol>
-        </div>
-        
-        <div id="submissionList">
-            <p class="empty-message">Loading submissions...</p>
-        </div>
-
-        <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-            <a href="winner.html" class="btn-link">View Winner</a>
-            <a href="leaderboard.html" class="btn-link">Leaderboard</a>
-            <a href="index.html" onclick="logout(); return false;" class="btn-link btn-logout">Logout</a>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
-    <script>
-        if (checkAuth('judge')) {
-            loadSubmissionsForJudge();
-        }
-    </script>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080d1c"><meta name="description" content="Review project submissions and provide constructive feedback in the Saarathi judge demo."><title>Judge command center — Saarathi</title><link rel="stylesheet" href="style.css"></head>
+<body class="dashboard-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Judge navigation"><div class="nav-container"><a class="logo" href="index.html"><span class="logo-symbol" aria-hidden="true">S</span><span class="logo-text">SAARATHI</span></a><div class="nav-links"><a href="competitions.html">Competitions</a><a href="leaderboard.html">Leaderboard</a><a href="winner.html">Winners</a></div><div class="nav-buttons"><a class="btn btn-outline" href="index.html">Home</a><a class="btn btn-outline btn-logout" href="index.html" onclick="logout(); return false;">Sign out</a></div><details class="mobile-nav"><summary aria-label="Open navigation menu"><span class="menu-lines" aria-hidden="true"></span><span class="sr-only">Menu</span></summary><div class="mobile-nav-panel"><a href="index.html">Home</a><a href="competitions.html">Competitions</a><a href="leaderboard.html">Leaderboard</a><a href="winner.html">Winners</a><a href="index.html" onclick="logout(); return false;">Sign out</a></div></details></div></nav>
+  <main id="main"><header class="dashboard-header"><p class="section-kicker">Judge command center</p><h1>Review with clarity.</h1><p>Score local demo submissions and give students actionable feedback.</p></header>
+    <section class="dashboard-stats" aria-label="Review summary"><article class="dashboard-stat"><strong class="dashboard-stat-number" id="pendingReviews">0</strong><span class="dashboard-stat-label">Pending reviews</span></article><article class="dashboard-stat"><strong class="dashboard-stat-number" id="completedReviews">0</strong><span class="dashboard-stat-label">Completed</span></article><article class="dashboard-stat"><strong class="dashboard-stat-number" id="totalSubmissions">0</strong><span class="dashboard-stat-label">Submissions</span></article></section>
+    <section class="card"><div class="judge-instructions"><h2>Review guide</h2><ol><li>Open the student's uploaded work when available.</li><li>Assess the project against its brief.</li><li>Enter a score between 0 and 100.</li><li>Share specific, constructive feedback.</li><li>Submit the review to update the local leaderboard.</li></ol></div><div id="submissionList" aria-live="polite"><p class="empty-message">Loading submissions…</p></div></section>
+  </main>
+  <script src="script.js"></script><script>if (checkAuth('judge')) loadSubmissionsForJudge();</script>
 </body>
 </html>

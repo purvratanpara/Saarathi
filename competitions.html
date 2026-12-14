@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1c">
+  <meta name="description" content="Explore competitions created in the Saarathi demo and find a challenge for your next project.">
+  <title>Competitions — Saarathi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation"><div class="nav-container">
+    <a class="logo" href="index.html" aria-label="Saarathi home"><span class="logo-symbol" aria-hidden="true">S</span><span class="logo-text">SAARATHI</span></a>
+    <div class="nav-links"><a href="index.html">Home</a><a href="competitions.html" aria-current="page">Competitions</a><a href="leaderboard.html">Leaderboard</a><a href="winner.html">Winners</a></div>
+    <div class="nav-buttons"><a class="btn btn-outline" href="login-student.html">Student sign in</a><a class="btn btn-primary" href="login-school.html">Create a competition</a></div>
+    <details class="mobile-nav"><summary aria-label="Open navigation menu"><span class="menu-lines" aria-hidden="true"></span><span class="sr-only">Menu</span></summary><div class="mobile-nav-panel"><a href="index.html">Home</a><a href="competitions.html">Competitions</a><a href="leaderboard.html">Leaderboard</a><a href="winner.html">Winners</a><a href="login-student.html">Student sign in</a><a class="btn btn-primary" href="login-school.html">Create a competition</a></div></details>
+  </div></nav>
+  <main id="main" class="section"><div class="container">
+    <p class="section-kicker">Opportunity board</p><h1 class="section-heading" style="margin-inline:0">Choose a challenge worth your time.</h1><p class="section-copy" style="margin-inline:0">Browse competitions created in this browser demo. Listings are not shared across devices or accounts.</p>
+    <div class="competition-filters" role="search"><label class="sr-only" for="competitionSearch">Search competitions</label><input id="competitionSearch" type="search" placeholder="Search by title, description, or institution"><label class="sr-only" for="competitionStatusFilter">Competition status</label><select id="competitionStatusFilter"><option value="all">All statuses</option><option value="open">Open</option><option value="closed">Closed</option></select></div>
+    <p class="sr-only" id="competitionResultCount" aria-live="polite"></p>
+    <div class="directory-grid" id="competitionDirectory" aria-live="polite"><p class="empty-state">Loading local competitions…</p></div>
+    <div class="callout" style="margin-top:2rem"><div><p class="section-kicker">Have a challenge?</p><h2>Bring your institution into the loop.</h2><p>Create an account in the institution portal to publish a competition for this browser demo.</p></div><a class="btn btn-primary" href="login-school.html">Open institution portal <span aria-hidden="true">↗</span></a></div>
+  </div></main>
+  <footer class="footer"><div class="container footer-content"><a class="logo" href="index.html"><span class="logo-symbol" aria-hidden="true">S</span><span class="logo-text">SAARATHI</span></a><nav class="footer-links" aria-label="Footer navigation"><a href="index.html">Home</a><a href="login-student.html">Students</a><a href="login-school.html">Institutions</a><a href="login-judge.html">Judges</a><a href="leaderboard.html">Leaderboard</a></nav><p class="copyright">Local demo only · no cloud synchronization</p></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
