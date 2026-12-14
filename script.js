@@ -128,170 +128,27 @@ function checkAuth(requiredRole) {
 function showNotification(message, type = "success") {
     const existing = document.querySelector('.notification');
     if (existing) existing.remove();
-    
+
     const notification = document.createElement('div');
-    notification.className = `notification notification-${type}`;
-    notification.innerHTML = `
-        <span>${message}</span>
-        <button onclick="this.parentElement.remove()">&times;</button>
-    `;
+    const safeType = type === 'error' ? 'error' : 'success';
+    notification.className = `notification notification-${safeType}`;
+    notification.setAttribute('role', safeType === 'error' ? 'alert' : 'status');
+
+    const messageNode = document.createElement('span');
+    messageNode.textContent = String(message);
+    const closeButton = document.createElement('button');
+    closeButton.type = 'button';
+    closeButton.setAttribute('aria-label', 'Dismiss notification');
+    closeButton.textContent = '×';
+    closeButton.addEventListener('click', () => notification.remove());
+
+    notification.append(messageNode, closeButton);
     document.body.appendChild(notification);
-    
+
     setTimeout(() => {
         if (notification.parentElement) notification.remove();
-    }, 3000);
+    }, 4000);
 }
-
-// Add notification styles
-const notificationStyles = document.createElement('style');
-notificationStyles.textContent = `
-    .notification {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        padding: 1rem 1.5rem;
-        border-radius: 8px;
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        z-index: 9999;
-        animation: slideIn 0.3s ease;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-    }
-    .notification-success {
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-        color: white;
-    }
-    .notification-error {
-        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-        color: white;
-    }
-    .notification button {
-        background: none;
-        border: none;
-        color: white;
-        font-size: 1.25rem;
-        cursor: pointer;
-        padding: 0;
-        width: auto;
-    }
-    @keyframes slideIn {
-        from { transform: translateX(100%); opacity: 0; }
-        to { transform: translateX(0); opacity: 1; }
-    }
-    .auth-tabs {
-        display: flex;
-        gap: 0;
-        margin-bottom: 1.5rem;
-        border-radius: 8px;
-        overflow: hidden;
-        border: 2px solid #6366f1;
-    }
-    .auth-tab {
-        flex: 1;
-        padding: 0.75rem 1rem;
-        border: none;
-        background: transparent;
-        cursor: pointer;
-        font-weight: 600;
-        transition: all 0.3s;
-        color: #6366f1;
-    }
-    .auth-tab.active {
-        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-        color: white;
-    }
-    .auth-tab:hover:not(.active) {
-        background: rgba(99, 102, 241, 0.1);
-    }
-    .file-preview-modal {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0,0,0,0.8);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 10000;
-        padding: 2rem;
-    }
-    .file-preview-content {
-        background: white;
-        border-radius: 12px;
-        max-width: 90%;
-        max-height: 90%;
-        overflow: auto;
-        position: relative;
-    }
-    .file-preview-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 1rem 1.5rem;
-        border-bottom: 1px solid #e5e7eb;
-        position: sticky;
-        top: 0;
-        background: white;
-    }
-    .file-preview-body {
-        padding: 1.5rem;
-        min-width: 300px;
-        min-height: 200px;
-    }
-    .file-preview-body img {
-        max-width: 100%;
-        height: auto;
-    }
-    .file-preview-body iframe {
-        width: 100%;
-        min-height: 500px;
-        border: none;
-    }
-    .close-preview {
-        background: #ef4444;
-        color: white;
-        border: none;
-        padding: 0.5rem 1rem;
-        border-radius: 6px;
-        cursor: pointer;
-        font-weight: 600;
-    }
-    .view-file-btn {
-        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-        color: white;
-        border: none;
-        padding: 0.5rem 1rem;
-        border-radius: 6px;
-        cursor: pointer;
-        font-size: 0.875rem;
-        margin-right: 0.5rem;
-    }
-    .view-file-btn:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
-    }
-    .download-file-btn {
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-        color: white;
-        border: none;
-        padding: 0.5rem 1rem;
-        border-radius: 6px;
-        cursor: pointer;
-        font-size: 0.875rem;
-    }
-    .user-welcome {
-        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-        color: white;
-        padding: 0.5rem 1rem;
-        border-radius: 20px;
-        font-size: 0.875rem;
-        display: inline-block;
-        margin-bottom: 1rem;
-    }
-`;
-document.head.appendChild(notificationStyles);
 
 // ================= COMPETITION MANAGEMENT =================
 function createCompetition() {
@@ -357,34 +214,88 @@ function loadCompetitions() {
     const user = getCurrentUser();
     const competitions = JSON.parse(localStorage.getItem("competitions") || "[]");
     const submissions = JSON.parse(localStorage.getItem("submissions") || "[]");
-    
     const myCompetitions = user ? competitions.filter(c => c.createdBy === user.email) : competitions;
-    
+
     if (myCompetitions.length === 0) {
-        list.innerHTML = '<p class="empty-message">No competitions yet. Create your first one above!</p>';
+        list.innerHTML = '<li class="empty-message">No competitions yet. Create your first one above.</li>';
         return;
     }
 
-    list.innerHTML = "";
-    myCompetitions.forEach(c => {
-        const submissionCount = submissions.filter(s => s.competitionId === c.id || s.competition === c.name).length;
-        const deadlineDate = new Date(c.deadline);
-        const isExpired = deadlineDate < new Date();
-        
-        list.innerHTML += `
+    list.innerHTML = myCompetitions.map(competition => {
+        const submissionCount = submissions.filter(submission => submission.competitionId === competition.id || submission.competition === competition.name).length;
+        const isExpired = !isCompetitionOpen(competition.deadline);
+        return `
             <li class="competition-item">
                 <div class="competition-info">
-                    <span class="competition-name">${c.name}</span>
-                    <span class="competition-meta">Deadline: ${formatDate(c.deadline)} ${isExpired ? '(Expired)' : ''}</span>
-                    ${c.description ? `<span class="competition-desc">${c.description}</span>` : ''}
+                    <span class="competition-name">${escapeHtml(competition.name)}</span>
+                    <span class="competition-meta">Deadline: ${escapeHtml(formatDate(competition.deadline))}${isExpired ? ' · Closed' : ''}</span>
+                    ${competition.description ? `<span class="competition-desc">${escapeHtml(competition.description)}</span>` : ''}
                 </div>
                 <div class="competition-stats">
                     <span>${submissionCount} submission${submissionCount !== 1 ? 's' : ''}</span>
-                    <span class="status-badge ${isExpired ? 'status-reviewed' : 'status-pending'}">${isExpired ? 'Closed' : 'Active'}</span>
+                    <span class="status-badge ${isExpired ? 'status-reviewed' : 'status-pending'}">${isExpired ? 'Closed' : 'Open'}</span>
                 </div>
-            </li>
-        `;
-    });
+            </li>`;
+    }).join('');
+}
+
+function loadFeaturedCompetitions() {
+    const container = document.getElementById('featuredCompetitions');
+    if (!container) return;
+
+    const competitions = JSON.parse(localStorage.getItem('competitions') || '[]')
+        .filter(competition => isCompetitionOpen(competition.deadline))
+        .sort((a, b) => new Date(a.deadline) - new Date(b.deadline))
+        .slice(0, 3);
+
+    if (competitions.length === 0) {
+        container.innerHTML = '<p class="empty-state">No open competitions have been created in this browser yet. Institutions can publish the first one from their portal.</p>';
+        return;
+    }
+
+    container.innerHTML = competitions.map(competition => `
+        <article class="competition-card">
+            <span class="competition-tag">Open for submissions</span>
+            <h3>${escapeHtml(competition.name)}</h3>
+            <p>${escapeHtml(competition.description || 'No challenge description provided.')}</p>
+            <div class="competition-meta"><span>By ${escapeHtml(competition.schoolName || 'Institution')}</span><span>Due ${escapeHtml(formatDate(competition.deadline))}</span></div>
+            <a class="btn btn-feature" href="login-student.html">Enter student portal</a>
+        </article>`).join('');
+}
+
+function renderCompetitionDirectory() {
+    const container = document.getElementById('competitionDirectory');
+    if (!container) return;
+
+    const query = (document.getElementById('competitionSearch')?.value || '').trim().toLowerCase();
+    const status = document.getElementById('competitionStatusFilter')?.value || 'all';
+    const allCompetitions = JSON.parse(localStorage.getItem('competitions') || '[]');
+    const visibleCompetitions = allCompetitions.filter(competition => {
+        const isOpen = isCompetitionOpen(competition.deadline);
+        const matchesStatus = status === 'all' || (status === 'open' ? isOpen : !isOpen);
+        const searchable = `${competition.name} ${competition.description || ''} ${competition.schoolName || ''}`.toLowerCase();
+        return matchesStatus && searchable.includes(query);
+    }).sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+
+    const count = document.getElementById('competitionResultCount');
+    if (count) count.textContent = `${visibleCompetitions.length} competition${visibleCompetitions.length === 1 ? '' : 's'} shown`;
+
+    if (visibleCompetitions.length === 0) {
+        container.innerHTML = `<p class="empty-state">${allCompetitions.length ? 'No competitions match those filters.' : 'No competitions have been created in this browser yet. Create an institution account to publish one.'}</p>`;
+        return;
+    }
+
+    container.innerHTML = visibleCompetitions.map(competition => {
+        const isOpen = isCompetitionOpen(competition.deadline);
+        return `
+            <article class="directory-card">
+                <span class="status-badge ${isOpen ? 'status-reviewed' : 'status-pending'}">${isOpen ? 'Open' : 'Closed'}</span>
+                <h2>${escapeHtml(competition.name)}</h2>
+                <div class="competition-meta"><span>${escapeHtml(competition.schoolName || 'Institution')}</span><span>Deadline: ${escapeHtml(formatDate(competition.deadline))}</span></div>
+                <p>${escapeHtml(competition.description || 'No challenge description provided.')}</p>
+                <details><summary>How to participate</summary><p>Use a student demo account to submit a project before the listed deadline. Entries are saved in this browser only.</p><a class="btn btn-secondary" href="login-student.html">Open student portal <span aria-hidden="true">↗</span></a></details>
+            </article>`;
+    }).join('');
 }
 
 function updateSchoolStats() {
@@ -402,7 +313,7 @@ function updateSchoolStats() {
         myCompetitionIds.includes(s.competitionId) || myCompetitionNames.includes(s.competition)
     );
     
-    const activeCount = myCompetitions.filter(c => new Date(c.deadline) >= new Date()).length;
+    const activeCount = myCompetitions.filter(c => isCompetitionOpen(c.deadline)).length;
     
     const statElements = {
         'totalCompetitions': myCompetitions.length,
@@ -418,30 +329,27 @@ function updateSchoolStats() {
 
 // ================= STUDENT FUNCTIONS =================
 function loadCompetitionsForStudent() {
-    const select = document.getElementById("competitionSelect");
+    const select = document.getElementById('competitionSelect');
     if (!select) return;
-    
-    select.innerHTML = "<option value=''>-- Select a Competition --</option>";
 
-    const competitions = JSON.parse(localStorage.getItem("competitions") || "[]");
-    const now = new Date();
-    now.setHours(0, 0, 0, 0);
-    
-    const activeCompetitions = competitions.filter(c => {
-        const deadline = new Date(c.deadline);
-        deadline.setHours(23, 59, 59, 999);
-        return deadline >= now;
-    });
-    
+    select.innerHTML = '<option value="">Choose a competition</option>';
+    const competitions = JSON.parse(localStorage.getItem('competitions') || '[]');
+    const activeCompetitions = competitions.filter(competition => isCompetitionOpen(competition.deadline));
+
     if (activeCompetitions.length === 0) {
-        select.innerHTML = "<option value=''>No active competitions available</option>";
+        select.innerHTML = '<option value="">No open competitions available</option>';
+        loadMySubmissions();
+        updateStudentStats();
         return;
     }
-    
-    activeCompetitions.forEach(c => {
-        select.innerHTML += `<option value="${c.id}" data-name="${c.name}">${c.name} (Due: ${formatDate(c.deadline)})</option>`;
+
+    activeCompetitions.forEach(competition => {
+        const id = Number(competition.id);
+        if (!Number.isSafeInteger(id)) return;
+        const name = String(competition.name || 'Untitled competition');
+        select.insertAdjacentHTML('beforeend', `<option value="${id}" data-name="${escapeHtml(name)}">${escapeHtml(name)} (Due: ${escapeHtml(formatDate(competition.deadline))})</option>`);
     });
-    
+
     loadMySubmissions();
     updateStudentStats();
 }
@@ -530,55 +438,39 @@ function saveSubmission(submission) {
 }
 
 function loadMySubmissions() {
-    const container = document.getElementById("mySubmissions");
+    const container = document.getElementById('mySubmissions');
     if (!container) return;
-    
+
     const user = getCurrentUser();
     if (!user) return;
-    
-    const submissions = JSON.parse(localStorage.getItem("submissions") || "[]");
-    const scores = JSON.parse(localStorage.getItem("scores") || "{}");
-    const feedback = JSON.parse(localStorage.getItem("feedback") || "{}");
-    
-    const mySubmissions = submissions.filter(s => s.submittedBy === user.email);
-    
+
+    const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+    const scores = JSON.parse(localStorage.getItem('scores') || '{}');
+    const feedback = JSON.parse(localStorage.getItem('feedback') || '{}');
+    const mySubmissions = submissions.filter(submission => submission.submittedBy === user.email);
+
     if (mySubmissions.length === 0) {
-        container.innerHTML = '<h3>My Submissions</h3><p class="empty-message">No submissions yet. Submit your first project above!</p>';
+        container.innerHTML = '<h2>My submissions</h2><p class="empty-message">No submissions yet. Choose an open competition and share your first project.</p>';
         return;
     }
-    
-    container.innerHTML = "<h3>My Submissions</h3>";
-    mySubmissions.forEach(s => {
-        const score = scores[s.id];
-        const fb = feedback[s.id];
+
+    container.innerHTML = `<h2>My submissions</h2>${mySubmissions.map(submission => {
+        const score = scores[submission.id];
         const hasReview = score !== undefined;
-        
-        container.innerHTML += `
-            <div class="submission-card">
+        const fileName = String(submission.fileName || 'No file attached');
+        const reviewFeedback = feedback[submission.id];
+        return `
+            <article class="submission-card">
                 <div class="submission-header">
-                    <strong>${s.title}</strong>
-                    <span class="status-badge ${hasReview ? 'status-reviewed' : 'status-pending'}">
-                        ${hasReview ? 'Reviewed' : 'Pending Review'}
-                    </span>
+                    <strong>${escapeHtml(submission.title)}</strong>
+                    <span class="status-badge ${hasReview ? 'status-reviewed' : 'status-pending'}">${hasReview ? 'Reviewed' : 'Pending review'}</span>
                 </div>
-                <p><strong>Competition:</strong> ${s.competition}</p>
-                <p><strong>Submitted:</strong> ${formatDate(s.submittedAt)}</p>
-                ${s.fileName !== "No file attached" ? `<p><strong>File:</strong> ${s.fileName}</p>` : ''}
-                ${hasReview ? `
-                    <div class="score-display">
-                        <span class="score-label">Score:</span>
-                        <span class="score-value">${score}/100</span>
-                    </div>
-                    ${fb ? `
-                        <div class="feedback-section">
-                            <h4>Judge Feedback</h4>
-                            <p>${fb}</p>
-                        </div>
-                    ` : ''}
-                ` : ''}
-            </div>
-        `;
-    });
+                <p><strong>Competition:</strong> ${escapeHtml(submission.competition)}</p>
+                <p><strong>Submitted:</strong> ${escapeHtml(formatDate(submission.submittedAt))}</p>
+                ${fileName !== 'No file attached' ? `<p><strong>File:</strong> ${escapeHtml(fileName)}</p>` : ''}
+                ${hasReview ? `<div class="score-display"><span class="score-label">Score:</span><span class="score-value">${escapeHtml(Number(score))}/100</span></div>${reviewFeedback ? `<div class="feedback-section"><h3>Judge feedback</h3><p>${escapeHtml(reviewFeedback)}</p></div>` : ''}` : ''}
+            </article>`;
+    }).join('')}`;
 }
 
 function updateStudentStats() {
@@ -607,154 +499,77 @@ function updateStudentStats() {
 
 // ================= JUDGE FUNCTIONS =================
 function loadSubmissionsForJudge() {
-    const container = document.getElementById("submissionList");
+    const container = document.getElementById('submissionList');
     if (!container) return;
 
-    const submissions = JSON.parse(localStorage.getItem("submissions") || "[]");
-    const scores = JSON.parse(localStorage.getItem("scores") || "{}");
-    const feedback = JSON.parse(localStorage.getItem("feedback") || "{}");
-    
-    const pending = submissions.filter(s => scores[s.id] === undefined);
-    const reviewed = submissions.filter(s => scores[s.id] !== undefined);
+    const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+    const scores = JSON.parse(localStorage.getItem('scores') || '{}');
+    const feedback = JSON.parse(localStorage.getItem('feedback') || '{}');
+    const pending = submissions.filter(submission => scores[submission.id] === undefined);
+    const reviewed = submissions.filter(submission => scores[submission.id] !== undefined);
 
-    container.innerHTML = "";
-    
-    container.innerHTML += `
-        <div class="review-section">
-            <h3>Pending Reviews (${pending.length})</h3>
-            ${pending.length === 0 ? '<p class="empty-message">All submissions have been reviewed! Great job!</p>' : ''}
-        </div>
-    `;
-    
-    pending.forEach(s => {
-        const hasFile = s.fileData && s.fileName !== "No file attached";
-        container.innerHTML += `
-            <div class="submission-card pending">
-                <div class="submission-header">
-                    <strong>${s.title}</strong>
-                    <span class="status-badge status-pending">Pending</span>
-                </div>
-                <p><strong>Student:</strong> ${s.student}</p>
-                <p><strong>Competition:</strong> ${s.competition}</p>
-                <p><strong>Submitted:</strong> ${formatDate(s.submittedAt)}</p>
-                ${s.description ? `<p><strong>Description:</strong> ${s.description}</p>` : ''}
-                ${hasFile ? `
-                    <div class="file-actions">
-                        <p><strong>File:</strong> ${s.fileName}</p>
-                        <button class="view-file-btn" onclick="viewFile(${s.id})">View File</button>
-                        <button class="download-file-btn" onclick="downloadFile(${s.id})">Download</button>
-                    </div>
-                ` : `<p><strong>File:</strong> No file attached</p>`}
-                
-                <div class="review-form">
-                    <div class="score-input-group">
-                        <label for="score_${s.id}">Score (0-100):</label>
-                        <input type="number" id="score_${s.id}" min="0" max="100" placeholder="Enter score">
-                    </div>
-                    <div class="feedback-input-group">
-                        <label for="feedback_${s.id}">Feedback:</label>
-                        <textarea id="feedback_${s.id}" rows="3" placeholder="Provide constructive feedback..."></textarea>
-                    </div>
-                    <button onclick="saveReview(${s.id})">Submit Review</button>
-                </div>
-            </div>
-        `;
-    });
-    
-    if (reviewed.length > 0) {
-        container.innerHTML += `
-            <div class="review-section">
-                <h3>Completed Reviews (${reviewed.length})</h3>
-            </div>
-        `;
-        
-        reviewed.forEach(s => {
-            const hasFile = s.fileData && s.fileName !== "No file attached";
-            container.innerHTML += `
-                <div class="submission-card reviewed">
-                    <div class="submission-header">
-                        <strong>${s.title}</strong>
-                        <span class="status-badge status-reviewed">Reviewed</span>
-                    </div>
-                    <p><strong>Student:</strong> ${s.student}</p>
-                    <p><strong>Competition:</strong> ${s.competition}</p>
-                    ${hasFile ? `
-                        <div class="file-actions">
-                            <button class="view-file-btn" onclick="viewFile(${s.id})">View File</button>
-                            <button class="download-file-btn" onclick="downloadFile(${s.id})">Download</button>
-                        </div>
-                    ` : ''}
-                    <div class="score-display">
-                        <span class="score-label">Score Given:</span>
-                        <span class="score-value">${scores[s.id]}/100</span>
-                    </div>
-                    ${feedback[s.id] ? `
-                        <div class="feedback-section">
-                            <h4>Your Feedback</h4>
-                            <p>${feedback[s.id]}</p>
-                        </div>
-                    ` : ''}
-                </div>
-            `;
-        });
-    }
-    
+    const renderSubmission = (submission, isReviewed) => {
+        const id = Number(submission.id);
+        if (!Number.isSafeInteger(id)) return '';
+        const hasFile = Boolean(submission.fileData && submission.fileName !== 'No file attached');
+        const fileName = String(submission.fileName || 'No file attached');
+        return `
+            <article class="submission-card ${isReviewed ? 'reviewed' : 'pending'}">
+                <div class="submission-header"><strong>${escapeHtml(submission.title)}</strong><span class="status-badge ${isReviewed ? 'status-reviewed' : 'status-pending'}">${isReviewed ? 'Reviewed' : 'Pending'}</span></div>
+                <p><strong>Student:</strong> ${escapeHtml(submission.student)}</p>
+                <p><strong>Competition:</strong> ${escapeHtml(submission.competition)}</p>
+                <p><strong>Submitted:</strong> ${escapeHtml(formatDate(submission.submittedAt))}</p>
+                ${submission.description ? `<p><strong>Project summary:</strong> ${escapeHtml(submission.description)}</p>` : ''}
+                ${hasFile ? `<div class="file-actions"><p><strong>File:</strong> ${escapeHtml(fileName)}</p><button type="button" class="view-file-btn" onclick="viewFile(${id})">View file</button><button type="button" class="download-file-btn" onclick="downloadFile(${id})">Download</button></div>` : '<p><strong>File:</strong> No file attached</p>'}
+                ${isReviewed ? `<div class="score-display"><span class="score-label">Score given:</span><span class="score-value">${escapeHtml(Number(scores[submission.id]))}/100</span></div>${feedback[submission.id] ? `<div class="feedback-section"><h3>Judge feedback</h3><p>${escapeHtml(feedback[submission.id])}</p></div>` : ''}` : `<div class="review-form"><div class="score-input-group"><label for="score_${id}">Score (0–100)</label><input type="number" id="score_${id}" min="0" max="100" required placeholder="Enter score"></div><div class="feedback-input-group"><label for="feedback_${id}">Feedback</label><textarea id="feedback_${id}" rows="3" placeholder="Share constructive feedback"></textarea></div><button type="button" onclick="saveReview(${id})">Submit review</button></div>`}
+            </article>`;
+    };
+
+    container.innerHTML = `
+        <section class="review-section"><h2>Pending reviews <span class="status-badge status-pending">${pending.length}</span></h2>${pending.length ? pending.map(submission => renderSubmission(submission, false)).join('') : '<p class="empty-message">No pending reviews. New student submissions will appear here.</p>'}</section>
+        ${reviewed.length ? `<section class="review-section"><h2>Completed reviews <span class="status-badge status-reviewed">${reviewed.length}</span></h2>${reviewed.map(submission => renderSubmission(submission, true)).join('')}</section>` : ''}`;
+
     updateJudgeStats();
 }
 
 function viewFile(submissionId) {
-    const submissions = JSON.parse(localStorage.getItem("submissions") || "[]");
-    const submission = submissions.find(s => s.id === submissionId);
-    
-    if (!submission || !submission.fileData) {
-        showNotification("File not found!", "error");
+    const safeId = Number(submissionId);
+    const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+    const submission = submissions.find(item => Number(item.id) === safeId);
+
+    if (!Number.isSafeInteger(safeId) || !submission || !submission.fileData || !String(submission.fileData).startsWith('data:')) {
+        showNotification('File not found or cannot be previewed.', 'error');
         return;
     }
-    
+
     const modal = document.createElement('div');
     modal.className = 'file-preview-modal';
-    modal.onclick = function(e) {
-        if (e.target === modal) modal.remove();
-    };
-    
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', `Preview ${submission.fileName || 'uploaded file'}`);
+    modal.addEventListener('click', event => { if (event.target === modal) modal.remove(); });
+
     let previewContent = '';
-    const fileType = submission.fileType || '';
-    const fileName = submission.fileName || 'file';
-    
+    const fileType = String(submission.fileType || '');
+    const fileName = String(submission.fileName || 'file');
+    const safeFileData = escapeHtml(submission.fileData);
+    const safeFileName = escapeHtml(fileName);
+
     if (fileType.startsWith('image/')) {
-        previewContent = `<img src="${submission.fileData}" alt="${fileName}">`;
+        previewContent = `<img src="${safeFileData}" alt="Preview of ${safeFileName}">`;
     } else if (fileType === 'application/pdf') {
-        previewContent = `<iframe src="${submission.fileData}"></iframe>`;
-    } else if (fileType.startsWith('text/') || fileName.endsWith('.txt') || fileName.endsWith('.md')) {
-        const base64Content = submission.fileData.split(',')[1];
+        previewContent = `<iframe src="${safeFileData}" title="PDF preview of ${safeFileName}" sandbox=""></iframe>`;
+    } else if (fileType.startsWith('text/') || /\\.(txt|md)$/i.test(fileName)) {
+        const base64Content = String(submission.fileData).split(',')[1] || '';
         const textContent = atob(base64Content);
-        previewContent = `<pre style="white-space: pre-wrap; word-wrap: break-word; max-width: 600px;">${escapeHtml(textContent)}</pre>`;
+        previewContent = `<pre>${escapeHtml(textContent)}</pre>`;
     } else {
-        previewContent = `
-            <div style="text-align: center; padding: 2rem;">
-                <p style="font-size: 3rem; margin-bottom: 1rem;">&#128196;</p>
-                <p><strong>${fileName}</strong></p>
-                <p style="color: #6b7280; margin: 1rem 0;">This file type cannot be previewed directly.</p>
-                <button class="download-file-btn" onclick="downloadFile(${submissionId}); this.closest('.file-preview-modal').remove();">
-                    Download File
-                </button>
-            </div>
-        `;
+        previewContent = `<div class="file-unavailable"><p><strong>${safeFileName}</strong></p><p>This file type cannot be previewed directly.</p><button type="button" class="download-file-btn" onclick="downloadFile(${safeId}); this.closest('.file-preview-modal').remove()">Download file</button></div>`;
     }
-    
-    modal.innerHTML = `
-        <div class="file-preview-content">
-            <div class="file-preview-header">
-                <h3>${fileName}</h3>
-                <button class="close-preview" onclick="this.closest('.file-preview-modal').remove()">Close</button>
-            </div>
-            <div class="file-preview-body">
-                ${previewContent}
-            </div>
-        </div>
-    `;
-    
+
+    modal.innerHTML = `<div class="file-preview-content"><div class="file-preview-header"><h3>${safeFileName}</h3><button type="button" class="close-preview" aria-label="Close file preview" onclick="this.closest('.file-preview-modal').remove()">Close</button></div><div class="file-preview-body">${previewContent}</div></div>`;
     document.body.appendChild(modal);
+    modal.querySelector('.close-preview')?.focus();
 }
 
 function downloadFile(submissionId) {
@@ -777,20 +592,21 @@ function downloadFile(submissionId) {
 }
 
 function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
+    const replacements = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    return String(text ?? '').replace(/[&<>"']/g, character => replacements[character]);
 }
 
 function saveReview(id) {
     const scoreInput = document.getElementById("score_" + id);
     const feedbackInput = document.getElementById("feedback_" + id);
     
-    const scoreValue = scoreInput.value;
+    if (!scoreInput) return;
+    const scoreValue = Number(scoreInput.value);
     const feedbackValue = feedbackInput ? feedbackInput.value.trim() : "";
-    
-    if (scoreValue === "" || scoreValue < 0 || scoreValue > 100) {
-        showNotification("Please enter a valid score between 0 and 100!", "error");
+
+    if (scoreInput.value === "" || !Number.isFinite(scoreValue) || scoreValue < 0 || scoreValue > 100) {
+        showNotification("Please enter a valid score between 0 and 100.", "error");
+        scoreInput.focus();
         return;
     }
 
@@ -832,59 +648,47 @@ function updateJudgeStats() {
 let leaderboardInterval = null;
 
 function loadLeaderboard() {
-    const container = document.getElementById("leaderboardList");
+    const container = document.getElementById('leaderboardList');
     if (!container) return;
 
-    const submissions = JSON.parse(localStorage.getItem("submissions") || "[]");
-    const scores = JSON.parse(localStorage.getItem("scores") || "{}");
-
+    const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+    const scores = JSON.parse(localStorage.getItem('scores') || '{}');
     const result = submissions
-        .filter(s => scores[s.id] !== undefined)
-        .map(s => ({
-            id: s.id,
-            student: s.student,
-            title: s.title,
-            competition: s.competition,
-            score: scores[s.id] || 0,
-            submittedAt: s.submittedAt
+        .map(submission => ({
+            student: submission.student,
+            title: submission.title,
+            competition: submission.competition,
+            score: Number(scores[submission.id]),
+            submittedAt: submission.submittedAt
         }))
+        .filter(submission => Number.isFinite(submission.score) && submission.score >= 0 && submission.score <= 100)
         .sort((a, b) => b.score - a.score || new Date(a.submittedAt) - new Date(b.submittedAt));
 
     if (result.length === 0) {
-        container.innerHTML = '<p class="empty-message">No scored submissions yet. Check back after judges review projects!</p>';
+        container.innerHTML = '<p class="empty-message">No scored submissions yet. Judge reviews entered in this browser will appear here.</p>';
         return;
     }
 
     container.innerHTML = `
-        <table class="leaderboard-table">
-            <thead>
-                <tr>
-                    <th>Rank</th>
-                    <th>Student</th>
-                    <th>Project</th>
-                    <th>Competition</th>
-                    <th>Score</th>
-                </tr>
-            </thead>
-            <tbody>
-                ${result.map((r, i) => `
-                    <tr class="rank-${i + 1}">
-                        <td>
-                            ${getMedalHTML(i + 1)}
-                            <span>#${i + 1}</span>
-                        </td>
-                        <td>${r.student}</td>
-                        <td>${r.title}</td>
-                        <td>${r.competition}</td>
-                        <td><strong>${r.score}</strong>/100</td>
-                    </tr>
-                `).join('')}
-            </tbody>
-        </table>
-    `;
+        <div class="table-wrap" role="region" aria-label="Leaderboard" tabindex="0">
+            <table class="leaderboard-table">
+                <caption class="sr-only">Competition leaderboard ranked by judge score</caption>
+                <thead><tr><th scope="col">Rank</th><th scope="col">Student</th><th scope="col">Project</th><th scope="col">Competition</th><th scope="col">Score</th></tr></thead>
+                <tbody>${result.map((submission, index) => `
+                    <tr class="rank-${Math.min(index + 1, 3)}">
+                        <td>${getMedalHTML(index + 1)}</td>
+                        <td>${escapeHtml(submission.student)}</td>
+                        <td>${escapeHtml(submission.title)}</td>
+                        <td>${escapeHtml(submission.competition)}</td>
+                        <td><strong>${submission.score}</strong>/100</td>
+                    </tr>`).join('')}
+                </tbody>
+            </table>
+        </div>`;
 }
 
 function startLeaderboardRefresh() {
+    stopLeaderboardRefresh();
     loadLeaderboard();
     leaderboardInterval = setInterval(loadLeaderboard, 5000);
 }
@@ -897,61 +701,51 @@ function stopLeaderboardRefresh() {
 }
 
 function getMedalHTML(rank) {
-    if (rank === 1) return '<span class="medal medal-gold">&#127941;</span>';
-    if (rank === 2) return '<span class="medal medal-silver">&#129352;</span>';
-    if (rank === 3) return '<span class="medal medal-bronze">&#129353;</span>';
-    return '';
+    return `<span class="medal" aria-label="Rank ${rank}">${String(rank).padStart(2, '0')}</span>`;
 }
 
 // ================= WINNER =================
 function loadWinner() {
-    const container = document.getElementById("winnerBox");
+    const container = document.getElementById('winnerBox');
     if (!container) return;
 
-    const submissions = JSON.parse(localStorage.getItem("submissions") || "[]");
-    const scores = JSON.parse(localStorage.getItem("scores") || "{}");
-
+    const submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+    const scores = JSON.parse(localStorage.getItem('scores') || '{}');
     const scoredSubmissions = submissions
-        .filter(s => scores[s.id] !== undefined)
-        .map(s => ({ ...s, score: scores[s.id] }))
-        .sort((a, b) => b.score - a.score);
+        .map(submission => ({ ...submission, score: Number(scores[submission.id]) }))
+        .filter(submission => Number.isFinite(submission.score) && submission.score >= 0 && submission.score <= 100)
+        .sort((a, b) => b.score - a.score || new Date(a.submittedAt) - new Date(b.submittedAt));
 
     if (scoredSubmissions.length === 0) {
-        container.innerHTML = '<p class="empty-message">No winner yet. Waiting for judge reviews!</p>';
+        container.innerHTML = '<p class="empty-message">No scored projects yet. The podium will appear after a judge submits a review.</p>';
         return;
     }
 
-    const winner = scoredSubmissions[0];
-    
     container.innerHTML = `
-        <div class="winner-card">
-            <div class="winner-trophy">&#127942;</div>
-            <h3 class="winner-title">Congratulations!</h3>
-            <div class="winner-name">${winner.student}</div>
-            <div class="winner-project">"${winner.title}"</div>
-            <div class="winner-score">Score: ${winner.score}/100</div>
-            <div class="winner-competition">Competition: ${winner.competition}</div>
-        </div>
-        
-        ${scoredSubmissions.length > 1 ? `
-            <div class="runners-up">
-                <h4>Runners Up</h4>
-                ${scoredSubmissions.slice(1, 4).map((s, i) => `
-                    <div class="runner-up-card">
-                        <span class="runner-rank">#${i + 2}</span>
-                        <span class="runner-name">${s.student}</span>
-                        <span class="runner-score">${s.score}/100</span>
-                    </div>
-                `).join('')}
-            </div>
-        ` : ''}
-    `;
+        <div class="podium-grid" aria-label="Top three scored projects">
+            ${scoredSubmissions.slice(0, 3).map((submission, index) => `
+                <article class="podium-card podium-rank-${index + 1} ${index === 0 ? 'winner-card' : ''}">
+                    <span class="podium-place">${index === 0 ? 'Top score' : `Rank ${index + 1}`}</span>
+                    <span class="podium-number" aria-hidden="true">0${index + 1}</span>
+                    <h2 class="winner-name">${escapeHtml(submission.student)}</h2>
+                    <p class="winner-project">${escapeHtml(submission.title)}</p>
+                    <p class="winner-competition">${escapeHtml(submission.competition)}</p>
+                    <p class="winner-score">${submission.score}<span>/100</span></p>
+                </article>`).join('')}
+        </div>`;
 }
 
 // ================= UTILITY FUNCTIONS =================
+function isCompetitionOpen(deadline) {
+    const value = String(deadline || '');
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(`${value}T23:59:59.999`) : new Date(value);
+    return !Number.isNaN(date.getTime()) && date >= new Date();
+}
+
 function formatDate(dateString) {
-    const options = { year: 'numeric', month: 'short', day: 'numeric' };
-    return new Date(dateString).toLocaleDateString('en-US', options);
+    const date = new Date(dateString);
+    if (Number.isNaN(date.getTime())) return 'Date unavailable';
+    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
 // ================= DISPLAY USER INFO =================
@@ -981,14 +775,31 @@ function loadAdminStats() {
         schools: users.filter(u => u.role === 'school').length,
         judges: users.filter(u => u.role === 'judge').length,
         totalCompetitions: competitions.length,
-        activeCompetitions: competitions.filter(c => new Date(c.deadline) >= new Date()).length,
+        activeCompetitions: competitions.filter(c => isCompetitionOpen(c.deadline)).length,
         totalSubmissions: submissions.length,
         reviewedSubmissions: Object.keys(scores).length,
         pendingReviews: submissions.length - Object.keys(scores).length
     };
 }
 
-// Auto-initialize on page load
+// Auto-initialize shared page interactions after markup is available.
 document.addEventListener('DOMContentLoaded', function() {
     displayUserInfo();
+
+    document.querySelectorAll('[data-toggle-password]').forEach(button => {
+        button.addEventListener('click', () => {
+            const input = document.getElementById(button.dataset.togglePassword);
+            if (!input) return;
+            const shouldShow = input.type === 'password';
+            input.type = shouldShow ? 'text' : 'password';
+            button.textContent = shouldShow ? 'Hide' : 'Show';
+            button.setAttribute('aria-label', `${shouldShow ? 'Hide' : 'Show'} password`);
+        });
+    });
+
+    const search = document.getElementById('competitionSearch');
+    const statusFilter = document.getElementById('competitionStatusFilter');
+    if (search) search.addEventListener('input', renderCompetitionDirectory);
+    if (statusFilter) statusFilter.addEventListener('change', renderCompetitionDirectory);
+    if (document.getElementById('competitionDirectory')) renderCompetitionDirectory();
 });

@@ -1,172 +1,23 @@
 # Saarathi
-ALL IN ONE COMPETITIVE HUB
-🚀 CompeteHub
 
-Centralized Competition Management System
+Saarathi is a static, browser-only competition-management prototype for students, institutions and judges. The interface supports competition publishing, project submissions, file preview/download, score-and-feedback review, a leaderboard and a winners page.
 
-CompeteHub is a modern, responsive web platform designed to host, manage, and participate in academic & skill-based competitions—all from one place. It connects students, schools, and judges through a clean UI, smooth animations, and an intuitive workflow.
+## Run locally
 
+Open `index.html` in a browser, or serve this directory with any static HTTP server. No package installation or framework is required.
 
----
+## Pages
 
-✨ Features
+- `index.html` — product landing page
+- `competitions.html` — local opportunity directory with search and status filters
+- `login-student.html`, `login-school.html`, `login-judge.html` — role-specific demo sign-in and registration
+- `student.html`, `school.html`, `judge.html` — role-specific demo workspaces
+- `leaderboard.html`, `winner.html` — scored-project views
 
-🎓 For Students
+## Important prototype limits
 
-Browse active competitions
+Accounts, competition records, submissions, scores and feedback are saved in browser storage. They are not shared between devices or users, and this is not production authentication or a secure multi-user service. Do not enter real passwords or sensitive personal information. Statistics and listings are populated from browser data; the landing page intentionally avoids fabricated adoption numbers.
 
-Submit projects with ease
+## Technology
 
-Track submissions and scores
-
-View rankings on leaderboard
-
-Receive judge feedback
-
-
-🏫 For Schools
-
-Create and manage unlimited competitions
-
-Set deadlines and rules
-
-Monitor participation & analytics
-
-Manage past competitions
-
-
-⚖️ For Judges
-
-Review submissions
-
-Score projects (0–100)
-
-Provide detailed feedback
-
-Declare winners efficiently
-
-
-
----
-
-🧩 Tech Stack
-
-HTML5 – Semantic & structured markup
-
-CSS3 – Modern UI, gradients, animations
-
-JavaScript (Vanilla) – Interactivity & logic
-
-Google Fonts (Poppins) – Clean typography
-
-Intersection Observer API – Scroll animations
-
-
-> ⚡ No frameworks used — lightweight & fast
-
-
-
-
----
-
-🎨 UI Highlights
-
-Gradient-based modern design
-
-Floating animated background shapes
-
-Smooth scroll & fade-in animations
-
-Responsive layout (mobile-friendly)
-
-Animated statistics counter
-
-
-
----
-
-📂 Project Structure
-
-CompeteHub/
-│
-├── index.html          # Landing page <br>
-├── style.css           # Global styles & animations <br>
-├── script.js           # JS logic & interactions <br>
-│
-├── login-student.html  # Student login page<br>
-├── login-school.html   # School login page<br>
-├── login-judge.html    # Judge login page<br>
-├── leaderboard.html   # Leaderboard view<br>
-│
-└── README.md           # Project documentation<br>
-
-
----
-
-🚀 Getting Started
-
-1. Clone the repository
-
-
-
-git clone https://github.com/your-username/CompeteHub.git
-
-2. Open index.html in your browser
-
-
-
-> No backend required (frontend-only project)
-
-
-
-
----
-
-🎯 Purpose of This Project
-
-Practice real-world frontend development
-
-Build a portfolio-ready UI project
-
-Learn animations, layout systems & UX thinking
-
-Suitable for college projects / hackathons
-
-
-
----
-
-📸
-
----
-
-🛠️ Future Improvements
-
-Backend integration (Node.js / Firebase)
-
-Authentication system
-
-Real-time leaderboard
-
-Admin dashboard
-
-File upload system
-
-
----
-
-⭐ Support
-
-If you like this project:
-
-⭐ Star the repo
-
-🍴 Fork it
-
-📢 Share with friends
-
-
-
----
-
-📜 
+Semantic HTML, CSS and vanilla JavaScript. The visual system is responsive and includes reduced-motion support, keyboard focus styles, labeled forms and a mobile navigation menu.

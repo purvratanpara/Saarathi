@@ -1,64 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>School Dashboard - CompeteHub</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
-    <div class="dashboard-header">
-        <h2>&#127979; School Dashboard</h2>
-        <p>Create and manage your competitions</p>
-    </div>
-    
-    <div class="dashboard-stats">
-        <div class="dashboard-stat">
-            <div class="dashboard-stat-number" id="totalCompetitions">0</div>
-            <div class="dashboard-stat-label">Total Competitions</div>
-        </div>
-        <div class="dashboard-stat">
-            <div class="dashboard-stat-number" id="activeCompetitions">0</div>
-            <div class="dashboard-stat-label">Active</div>
-        </div>
-        <div class="dashboard-stat">
-            <div class="dashboard-stat-number" id="totalSubmissions">0</div>
-            <div class="dashboard-stat-label">Total Submissions</div>
-        </div>
-    </div>
-
-    <div class="card">
-        <h3>Create New Competition</h3>
-        <input id="competitionName" placeholder="Competition Name" required>
-        <textarea id="competitionDesc" placeholder="Description (optional)" rows="3"></textarea>
-        <div class="date-input-section">
-            <label for="competitionDeadline"><strong>Deadline:</strong></label>
-            <input id="competitionDeadline" type="date" required>
-        </div>
-        <button onclick="createCompetition()">Create Competition</button>
-
-        <h3 style="margin-top: 2rem;">Your Competitions</h3>
-        <ul id="competitionList" class="competition-list">
-            <p class="empty-message">Loading...</p>
-        </ul>
-
-        <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-            <a href="leaderboard.html" class="btn-link">View Leaderboard</a>
-            <a href="index.html" onclick="logout(); return false;" class="btn-link btn-logout">Logout</a>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
-    <script>
-        if (checkAuth('school')) {
-            loadCompetitions();
-            updateSchoolStats();
-            
-            const deadlineInput = document.getElementById('competitionDeadline');
-            const today = new Date().toISOString().split('T')[0];
-            deadlineInput.min = today;
-        }
-    </script>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080d1c"><meta name="description" content="Create and manage competitions in the Saarathi institution demo portal."><title>Institution command center — Saarathi</title><link rel="stylesheet" href="style.css"></head>
+<body class="dashboard-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Institution navigation"><div class="nav-container"><a class="logo" href="index.html"><span class="logo-symbol" aria-hidden="true">S</span><span class="logo-text">SAARATHI</span></a><div class="nav-links"><a href="competitions.html">Opportunity board</a><a href="leaderboard.html">Leaderboard</a><a href="winner.html">Winners</a></div><div class="nav-buttons"><a class="btn btn-outline" href="index.html">Home</a><a class="btn btn-outline btn-logout" href="index.html" onclick="logout(); return false;">Sign out</a></div><details class="mobile-nav"><summary aria-label="Open navigation menu"><span class="menu-lines" aria-hidden="true"></span><span class="sr-only">Menu</span></summary><div class="mobile-nav-panel"><a href="index.html">Home</a><a href="competitions.html">Opportunity board</a><a href="leaderboard.html">Leaderboard</a><a href="winner.html">Winners</a><a href="index.html" onclick="logout(); return false;">Sign out</a></div></details></div></nav>
+  <main id="main"><header class="dashboard-header"><p class="section-kicker">Institution command center</p><h1>Bring a new challenge to life.</h1><p>Create opportunities and keep track of local demo submissions.</p></header>
+    <section class="dashboard-stats" aria-label="Competition summary"><article class="dashboard-stat"><strong class="dashboard-stat-number" id="totalCompetitions">0</strong><span class="dashboard-stat-label">Your competitions</span></article><article class="dashboard-stat"><strong class="dashboard-stat-number" id="activeCompetitions">0</strong><span class="dashboard-stat-label">Open now</span></article><article class="dashboard-stat"><strong class="dashboard-stat-number" id="totalSubmissions">0</strong><span class="dashboard-stat-label">Submissions</span></article></section>
+    <section class="card" aria-labelledby="createHeading"><p class="section-kicker">Publish a challenge</p><h2 id="createHeading">Create a competition</h2><label for="competitionName">Competition name</label><input id="competitionName" placeholder="e.g. Future Cities Challenge" required><label for="competitionDesc">Challenge description</label><textarea id="competitionDesc" placeholder="Explain the brief and what students should submit" rows="4"></textarea><div class="date-input-section"><label for="competitionDeadline">Submission deadline</label><input id="competitionDeadline" type="date" required></div><button type="button" onclick="createCompetition()">Publish competition</button><h2 style="margin-top:2rem">Your opportunities</h2><ul id="competitionList" class="competition-list" aria-live="polite"><li class="empty-message">Loading competitions…</li></ul></section>
+  </main>
+  <script src="script.js"></script><script>if (checkAuth('school')) { loadCompetitions(); updateSchoolStats(); const deadlineInput = document.getElementById('competitionDeadline'); deadlineInput.min = new Date().toISOString().split('T')[0]; }</script>
 </body>
 </html>

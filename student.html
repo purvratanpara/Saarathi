@@ -1,71 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard - CompeteHub</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
-    <div class="dashboard-header">
-        <h2>&#127891; Student Dashboard</h2>
-        <p>Submit projects and track your progress</p>
-    </div>
-    
-    <div class="dashboard-stats">
-        <div class="dashboard-stat">
-            <div class="dashboard-stat-number" id="totalSubmissions">0</div>
-            <div class="dashboard-stat-label">My Submissions</div>
-        </div>
-        <div class="dashboard-stat">
-            <div class="dashboard-stat-number" id="reviewedSubmissions">0</div>
-            <div class="dashboard-stat-label">Reviewed</div>
-        </div>
-        <div class="dashboard-stat">
-            <div class="dashboard-stat-number" id="averageScore">0</div>
-            <div class="dashboard-stat-label">Avg Score</div>
-        </div>
-    </div>
-
-    <div class="card">
-        <h3>Submit a Project</h3>
-        <input id="studentName" placeholder="Your Name / Team Name" required>
-        <select id="competitionSelect">
-            <option value="">-- Select Competition --</option>
-        </select>
-        <input id="projectTitle" placeholder="Project Title" required>
-        <textarea id="projectDesc" placeholder="Brief description of your project (optional)" rows="3"></textarea>
-        <div class="file-upload-section">
-            <label for="projectFile"><strong>Upload Project File:</strong></label>
-            <input type="file" id="projectFile" accept=".pdf,.doc,.docx,.zip,.rar,.txt,.png,.jpg,.jpeg,.gif,.ppt,.pptx,.xls,.xlsx">
-            <small style="color: #6b7280; display: block; margin-top: 0.5rem;">Supported: PDF, DOC, DOCX, ZIP, RAR, TXT, Images, PPT, Excel</small>
-        </div>
-        <button onclick="submitProject()">Submit Project</button>
-    </div>
-    
-    <div class="card" id="mySubmissions">
-        <h3>My Submissions</h3>
-        <p class="empty-message">Loading...</p>
-    </div>
-
-    <div class="card">
-        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-            <a href="leaderboard.html" class="btn-link">View Leaderboard</a>
-            <a href="index.html" onclick="logout(); return false;" class="btn-link btn-logout">Logout</a>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
-    <script>
-        if (checkAuth('student')) {
-            const user = getCurrentUser();
-            if (user) {
-                document.getElementById('studentName').value = user.name;
-                document.getElementById('studentName').placeholder = user.name;
-            }
-            loadCompetitionsForStudent();
-        }
-    </script>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080d1c"><meta name="description" content="Student project submissions, reviews and scores in the Saarathi local demo."><title>Student command center — Saarathi</title><link rel="stylesheet" href="style.css"></head>
+<body class="dashboard-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Student navigation"><div class="nav-container"><a class="logo" href="index.html"><span class="logo-symbol" aria-hidden="true">S</span><span class="logo-text">SAARATHI</span></a><div class="nav-links"><a href="competitions.html">Competitions</a><a href="leaderboard.html">Leaderboard</a><a href="winner.html">Winners</a></div><div class="nav-buttons"><a class="btn btn-outline" href="index.html">Home</a><a class="btn btn-outline btn-logout" href="index.html" onclick="logout(); return false;">Sign out</a></div><details class="mobile-nav"><summary aria-label="Open navigation menu"><span class="menu-lines" aria-hidden="true"></span><span class="sr-only">Menu</span></summary><div class="mobile-nav-panel"><a href="index.html">Home</a><a href="competitions.html">Competitions</a><a href="leaderboard.html">Leaderboard</a><a href="winner.html">Winners</a><a href="index.html" onclick="logout(); return false;">Sign out</a></div></details></div></nav>
+  <main id="main"><header class="dashboard-header"><p class="section-kicker">Student command center</p><h1>Make your next submission count.</h1><p>Track your work and review history. This demo stores activity only in this browser.</p></header>
+    <section class="dashboard-stats" aria-label="Your submission summary"><article class="dashboard-stat"><strong class="dashboard-stat-number" id="totalSubmissions">0</strong><span class="dashboard-stat-label">My submissions</span></article><article class="dashboard-stat"><strong class="dashboard-stat-number" id="reviewedSubmissions">0</strong><span class="dashboard-stat-label">Reviewed</span></article><article class="dashboard-stat"><strong class="dashboard-stat-number" id="averageScore">0</strong><span class="dashboard-stat-label">Average score</span></article></section>
+    <section class="card" aria-labelledby="submitHeading"><p class="section-kicker">Project entry</p><h2 id="submitHeading">Submit your work</h2><label for="studentName">Student or team name</label><input id="studentName" autocomplete="name" placeholder="Your name or team name" required><label for="competitionSelect">Competition</label><select id="competitionSelect"><option value="">Choose a competition</option></select><label for="projectTitle">Project title</label><input id="projectTitle" placeholder="Give your project a title" required><label for="projectDesc">Project summary</label><textarea id="projectDesc" placeholder="What did you build? (optional)" rows="4"></textarea><div class="file-upload-section"><label for="projectFile"><strong>Attach a project file (optional)</strong></label><input type="file" id="projectFile" accept=".pdf,.doc,.docx,.zip,.rar,.txt,.png,.jpg,.jpeg,.gif,.ppt,.pptx,.xls,.xlsx"><small class="auth-disclaimer">Supported formats: PDF, documents, ZIP/RAR, text, images and office files. Stored locally in this browser.</small></div><button type="button" onclick="submitProject()">Submit project</button></section>
+    <section class="card" id="mySubmissions" aria-live="polite"><h2>My submissions</h2><p class="empty-message">Loading submissions…</p></section>
+  </main>
+  <script src="script.js"></script><script>if (checkAuth('student')) { const user = getCurrentUser(); if (user) { document.getElementById('studentName').value = user.name; } loadCompetitionsForStudent(); }</script>
 </body>
 </html>

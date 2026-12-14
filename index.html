@@ -1,291 +1,102 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CompeteHub - Centralized Competition Management System</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1c">
+  <meta name="description" content="Saarathi brings students, schools, organizers, and judges together to discover competitions, submit projects, and celebrate achievement.">
+  <title>Saarathi — One stage for every idea</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="logo">
-                <span class="logo-icon">&#127942;</span>
-                <span class="logo-text">CompeteHub</span>
-            </a>
-            <div class="nav-links">
-                <a href="#features">Features</a>
-                <a href="#why-us">Why Us</a>
-                <a href="#stats">Stats</a>
-                <a href="leaderboard.html">Leaderboard</a>
-            </div>
-            <div class="nav-buttons">
-                <a href="login-student.html" class="btn btn-outline">Login</a>
-                <a href="login-school.html" class="btn btn-primary">Get Started</a>
-            </div>
-        </div>
-    </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-container">
+      <a class="logo" href="index.html" aria-label="Saarathi home"><span class="logo-symbol" aria-hidden="true">S</span><span class="logo-text">SAARATHI</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a><a href="competitions.html">Competitions</a><a href="#students">Students</a><a href="#schools">Schools</a><a href="#judges">Judges</a><a href="leaderboard.html">Leaderboard</a><a href="winner.html">Winners</a>
+      </div>
+      <div class="nav-buttons"><a class="btn btn-outline" href="login-student.html">Sign in</a><a class="btn btn-primary" href="competitions.html">Launch portal <span aria-hidden="true">↗</span></a></div>
+      <details class="mobile-nav"><summary aria-label="Open navigation menu"><span class="menu-lines" aria-hidden="true"></span><span class="sr-only">Menu</span></summary><div class="mobile-nav-panel"><a href="index.html">Home</a><a href="competitions.html">Competitions</a><a href="#students">Students</a><a href="#schools">Schools</a><a href="#judges">Judges</a><a href="leaderboard.html">Leaderboard</a><a href="winner.html">Winners</a><a href="login-student.html">Sign in</a><a class="btn btn-primary" href="competitions.html">Launch portal</a></div></details>
+    </div>
+  </nav>
 
-    <!-- Hero Section -->
+  <main id="main">
     <section class="hero">
-        <div class="hero-bg">
-            <div class="floating-shape shape-1"></div>
-            <div class="floating-shape shape-2"></div>
-            <div class="floating-shape shape-3"></div>
-            <div class="floating-shape shape-4"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">A shared stage for bold ideas</p>
+          <h1 class="hero-title">Where global talent competes on <span class="gradient-text">one unified stage.</span></h1>
+          <p class="hero-subtitle">Discover opportunities, showcase innovation, connect with institutions and rise through the global competition ecosystem.</p>
+          <div class="hero-buttons"><a class="btn btn-primary btn-large" href="login-student.html">Join as a student <span class="btn-arrow" aria-hidden="true">↗</span></a><a class="btn btn-secondary btn-large" href="login-school.html">Register an institution</a><a class="btn btn-outline btn-large" href="competitions.html">Explore competitions</a></div>
+          <p class="hero-footnote"><strong>Demo environment</strong> · Accounts and activity are stored in this browser only.</p>
         </div>
-        <div class="hero-content">
-            <h1 class="hero-title animate-fade-in">
-                Centralized Competition <br>
-                <span class="gradient-text">Management System</span>
-            </h1>
-            <p class="hero-subtitle animate-fade-in-delay">
-                Host, manage, and participate in competitions seamlessly. 
-                Connect schools, students, and judges on one powerful platform.
-            </p>
-            <div class="hero-buttons animate-fade-in-delay-2">
-                <a href="login-student.html" class="btn btn-large btn-primary">
-                    <span>Join as Student</span>
-                    <span class="btn-arrow">&#8594;</span>
-                </a>
-                <a href="login-school.html" class="btn btn-large btn-secondary">
-                    <span>Host Competition</span>
-                </a>
+        <div class="hero-visual" aria-label="Saarathi competition dashboard preview">
+            <div class="showcase-console">
+            <div class="console-top"><span class="console-brand">Saarathi / competition desk</span><span class="console-status">Platform preview</span></div>
+            <img class="hero-stage-art" src="assets/saarathi-global-stage.png" alt="Isometric 3D competition arena with student, institution and judge work areas connected by a lit stage" width="1024" height="768" fetchpriority="high">
+            <div class="console-main">
+              <div class="console-event"><div><span class="console-label">The idea arena</span><h2>Build what moves us forward.</h2><p>Submit. Get reviewed. Make your work count.</p></div><span class="console-event-mark" aria-hidden="true">S / 01</span></div>
+              <div aria-label="Competition journey preview">
+                <div class="console-row"><div class="console-person"><span class="person-mark" aria-hidden="true">01</span><span class="person-copy"><strong>Discover a challenge</strong><span>Explore open opportunities</span></span></div><span class="console-score">01</span></div>
+                <div class="console-row"><div class="console-person"><span class="person-mark" aria-hidden="true">02</span><span class="person-copy"><strong>Submit your work</strong><span>Share a project with judges</span></span></div><span class="console-score">02</span></div>
+                <div class="console-row"><div class="console-person"><span class="person-mark" aria-hidden="true">03</span><span class="person-copy"><strong>Earn your place</strong><span>Feedback, scores, recognition</span></span></div><span class="console-score">03</span></div>
+              </div>
             </div>
-            <div class="hero-badges animate-fade-in-delay-3">
-                <div class="badge">
-                    <span class="badge-icon">&#10003;</span>
-                    <span>100% Free</span>
-                </div>
-                <div class="badge">
-                    <span class="badge-icon">&#10003;</span>
-                    <span>Easy to Use</span>
-                </div>
-                <div class="badge">
-                    <span class="badge-icon">&#10003;</span>
-                    <span>Instant Setup</span>
-                </div>
-            </div>
+            <div class="console-bottom"><span class="console-chip">Students</span><span class="console-chip">Institutions</span><span class="console-chip">Judges</span><span class="console-chip">Organizers</span></div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Stats Section -->
-    <section class="stats-section" id="stats">
-        <div class="stats-container">
-            <div class="stat-card animate-on-scroll">
-                <div class="stat-icon">&#128100;</div>
-                <div class="stat-number" data-target="1250">0</div>
-                <div class="stat-label">Active Students</div>
-            </div>
-            <div class="stat-card animate-on-scroll">
-                <div class="stat-icon">&#127979;</div>
-                <div class="stat-number" data-target="85">0</div>
-                <div class="stat-label">Participating Schools</div>
-            </div>
-            <div class="stat-card animate-on-scroll">
-                <div class="stat-icon">&#127942;</div>
-                <div class="stat-number" data-target="320">0</div>
-                <div class="stat-label">Competitions Hosted</div>
-            </div>
-            <div class="stat-card animate-on-scroll">
-                <div class="stat-icon">&#128196;</div>
-                <div class="stat-number" data-target="4500">0</div>
-                <div class="stat-label">Projects Submitted</div>
-            </div>
-        </div>
+    <div class="container"><div class="trust-strip"><strong>One connected workflow</strong><span class="trust-separator" aria-hidden="true">/</span><span>Discover</span><span class="trust-separator" aria-hidden="true">/</span><span>Submit</span><span class="trust-separator" aria-hidden="true">/</span><span>Evaluate</span><span class="trust-separator" aria-hidden="true">/</span><span>Celebrate</span></div></div>
+
+    <section class="section" id="stats" aria-labelledby="platformFactsHeading">
+      <div class="container"><div class="center"><p class="section-kicker">The platform at a glance</p><h2 class="section-heading" id="platformFactsHeading">A working prototype, with its limits in view.</h2><p class="section-copy">These are product facts, not participation or adoption claims.</p></div><div class="spec-grid" style="margin-top:2rem"><article class="spec-card"><strong>03</strong><span>Local demo roles: student, institution, judge</span></article><article class="spec-card"><strong>0</strong><span>Cloud accounts or shared database in this prototype</span></article><article class="spec-card"><strong>0–100</strong><span>Score range used by the review flow</span></article><article class="spec-card"><strong>5 sec</strong><span>Leaderboard refresh interval in this browser</span></article></div></div>
     </section>
 
-    <!-- Why Choose Us Section -->
-    <section class="why-us-section" id="why-us">
-        <h2 class="section-title">Why Choose <span class="gradient-text">CompeteHub</span>?</h2>
-        <p class="section-subtitle">Stand out from the crowd and accelerate your growth</p>
-        
-        <div class="benefits-grid">
-            <div class="benefit-card animate-on-scroll">
-                <div class="benefit-icon-wrap">
-                    <div class="benefit-icon">&#128640;</div>
-                </div>
-                <h3>Skill Development</h3>
-                <p>Gain practical skills through real-world project challenges. Learn by doing, not just reading. Build a portfolio that impresses employers.</p>
-            </div>
-            
-            <div class="benefit-card animate-on-scroll">
-                <div class="benefit-icon-wrap">
-                    <div class="benefit-icon">&#129309;</div>
-                </div>
-                <h3>Networking Opportunities</h3>
-                <p>Connect with talented students, innovative schools, and industry experts. Build relationships that last beyond competitions.</p>
-            </div>
-            
-            <div class="benefit-card animate-on-scroll">
-                <div class="benefit-icon-wrap">
-                    <div class="benefit-icon">&#127881;</div>
-                </div>
-                <h3>Recognition & Awards</h3>
-                <p>Showcase your achievements on our global leaderboard. Earn certificates and badges that validate your expertise.</p>
-            </div>
-            
-            <div class="benefit-card animate-on-scroll">
-                <div class="benefit-icon-wrap">
-                    <div class="benefit-icon">&#128218;</div>
-                </div>
-                <h3>Expert Feedback</h3>
-                <p>Receive detailed reviews from experienced judges. Learn from constructive criticism and improve with every submission.</p>
-            </div>
-            
-            <div class="benefit-card animate-on-scroll">
-                <div class="benefit-icon-wrap">
-                    <div class="benefit-icon">&#127760;</div>
-                </div>
-                <h3>Global Exposure</h3>
-                <p>Compete with participants from schools worldwide. Gain visibility among recruiters and academic institutions.</p>
-            </div>
-            
-            <div class="benefit-card animate-on-scroll">
-                <div class="benefit-icon-wrap">
-                    <div class="benefit-icon">&#128161;</div>
-                </div>
-                <h3>Innovation Hub</h3>
-                <p>Access cutting-edge competition themes. Work on real problems that industries are trying to solve today.</p>
-            </div>
-        </div>
+    <section class="section" id="opportunities">
+      <div class="container">
+        <div class="opportunity-head"><div><p class="section-kicker">Open call</p><h2 class="section-heading">Find your next challenge.</h2><p class="section-copy">Competition listings come from the competitions created in this browser demo. No sample events or fabricated counts.</p></div><a class="btn btn-outline" href="competitions.html">Browse all <span aria-hidden="true">↗</span></a></div>
+        <div class="featured-grid" id="featuredCompetitions" aria-live="polite"><p class="empty-state">Loading competitions from this browser…</p></div>
+      </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="features-section" id="features">
-        <h2 class="section-title">Powerful <span class="gradient-text">Features</span></h2>
-        <p class="section-subtitle">Everything you need to run successful competitions</p>
-        
-        <div class="features-container">
-            <div class="feature-card feature-school animate-on-scroll">
-                <div class="feature-header">
-                    <span class="feature-emoji">&#127979;</span>
-                    <h3>For Schools</h3>
-                </div>
-                <ul class="feature-list">
-                    <li><span class="check">&#10003;</span> Create unlimited competitions</li>
-                    <li><span class="check">&#10003;</span> Set custom deadlines</li>
-                    <li><span class="check">&#10003;</span> Track all submissions</li>
-                    <li><span class="check">&#10003;</span> View participation analytics</li>
-                    <li><span class="check">&#10003;</span> Manage past competition data</li>
-                </ul>
-                <a href="login-school.html" class="btn btn-feature">School Login &#8594;</a>
-            </div>
-            
-            <div class="feature-card feature-student animate-on-scroll">
-                <div class="feature-header">
-                    <span class="feature-emoji">&#127891;</span>
-                    <h3>For Students</h3>
-                </div>
-                <ul class="feature-list">
-                    <li><span class="check">&#10003;</span> Browse all competitions</li>
-                    <li><span class="check">&#10003;</span> Submit projects easily</li>
-                    <li><span class="check">&#10003;</span> Track your submissions</li>
-                    <li><span class="check">&#10003;</span> View scores & rankings</li>
-                    <li><span class="check">&#10003;</span> Get judge feedback</li>
-                </ul>
-                <a href="login-student.html" class="btn btn-feature">Student Login &#8594;</a>
-            </div>
-            
-            <div class="feature-card feature-judge animate-on-scroll">
-                <div class="feature-header">
-                    <span class="feature-emoji">&#9878;</span>
-                    <h3>For Judges</h3>
-                </div>
-                <ul class="feature-list">
-                    <li><span class="check">&#10003;</span> Review submissions</li>
-                    <li><span class="check">&#10003;</span> Score projects (0-100)</li>
-                    <li><span class="check">&#10003;</span> Provide detailed feedback</li>
-                    <li><span class="check">&#10003;</span> Track pending reviews</li>
-                    <li><span class="check">&#10003;</span> Declare winners</li>
-                </ul>
-                <a href="login-judge.html" class="btn btn-feature">Judge Login &#8594;</a>
-            </div>
+    <section class="section" id="students">
+      <div class="container">
+        <div class="center"><p class="section-kicker">Built around people</p><h2 class="section-heading">Different roles. <span class="gradient-text">One shared ambition.</span></h2><p class="section-copy">A clear path from the first spark of an idea to a thoughtful review and a place on the board.</p></div>
+        <div class="card-grid" style="margin-top:2rem">
+          <article class="role-card" id="students-card"><span class="card-symbol" aria-hidden="true">ST</span><h3>For students</h3><p>Discover active challenges, submit projects, follow reviews and see how your work ranks.</p><a class="btn btn-feature" href="login-student.html">Enter student portal <span aria-hidden="true">↗</span></a></article>
+          <article class="role-card" id="schools"><span class="card-symbol violet" aria-hidden="true">IN</span><h3>For institutions</h3><p>Publish a challenge, set a deadline, monitor incoming work and keep submissions in one place.</p><a class="btn btn-feature" href="login-school.html">Open institution portal <span aria-hidden="true">↗</span></a></article>
+          <article class="role-card" id="judges"><span class="card-symbol" aria-hidden="true">JU</span><h3>For judges</h3><p>Review projects, award a score out of 100 and leave clear, constructive feedback.</p><a class="btn btn-feature" href="login-judge.html">Enter judge portal <span aria-hidden="true">↗</span></a></article>
+          <article class="role-card" id="organizers"><span class="card-symbol violet" aria-hidden="true">OR</span><h3>For organizers</h3><p>A separate organizer account is not part of this prototype. Institutions can publish and manage challenges through the current institution portal.</p><a class="btn btn-feature" href="login-school.html">Use institution portal <span aria-hidden="true">↗</span></a></article>
         </div>
+      </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="cta-content">
-            <h2>Ready to Start Your Journey?</h2>
-            <p>Join thousands of students and schools already on CompeteHub</p>
-            <div class="cta-buttons">
-                <a href="login-student.html" class="btn btn-large btn-white">Get Started Free</a>
-            </div>
-        </div>
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="center"><p class="section-kicker">A simple route forward</p><h2 class="section-heading">From first look to final result.</h2></div>
+        <div class="steps-grid" style="margin-top:2rem"><article class="step-card"><h3>Explore</h3><p>Browse the opportunity board and find a challenge that fits.</p></article><article class="step-card"><h3>Create</h3><p>Institutions set the brief, eligibility notes and closing date.</p></article><article class="step-card"><h3>Submit & review</h3><p>Students share work; judges score submissions and add feedback.</p></article><article class="step-card"><h3>Recognize</h3><p>Review scores on the leaderboard and celebrate the top project.</p></article></div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-logo">
-                <span class="logo-icon">&#127942;</span>
-                <span class="logo-text">CompeteHub</span>
-            </div>
-            <p class="footer-text">Empowering students and schools through competitive learning.</p>
-            <div class="footer-links">
-                <a href="login-school.html">Schools</a>
-                <a href="login-student.html">Students</a>
-                <a href="login-judge.html">Judges</a>
-                <a href="leaderboard.html">Leaderboard</a>
-            </div>
-            <p class="copyright">&copy; 2025 CompeteHub. All rights reserved.</p>
-        </div>
-    </footer>
+    <section class="section" id="why-us">
+      <div class="container">
+        <div class="center"><p class="section-kicker">A better competition loop</p><h2 class="section-heading">Less admin between <span class="gradient-text">great ideas.</span></h2></div>
+        <div class="card-grid" style="margin-top:2rem"><article class="benefit-card"><span class="card-symbol" aria-hidden="true">01</span><h3>One clear place</h3><p>Competition details, deadlines, submissions and reviews stay together in the same flow.</p></article><article class="benefit-card"><span class="card-symbol violet" aria-hidden="true">02</span><h3>Useful feedback</h3><p>Scoring sits beside written feedback, making the result easier for a student to act on.</p></article><article class="benefit-card"><span class="card-symbol" aria-hidden="true">03</span><h3>Visible progress</h3><p>Students can follow submission status, while judges and institutions see the work they need to manage.</p></article></div>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
-    <script>
-        // Animate stats on scroll
-        const animateStats = () => {
-            const stats = document.querySelectorAll('.stat-number');
-            stats.forEach(stat => {
-                const target = parseInt(stat.getAttribute('data-target'));
-                const increment = target / 100;
-                let current = 0;
-                const updateCount = () => {
-                    if (current < target) {
-                        current += increment;
-                        stat.textContent = Math.ceil(current).toLocaleString();
-                        requestAnimationFrame(updateCount);
-                    } else {
-                        stat.textContent = target.toLocaleString();
-                    }
-                };
-                updateCount();
-            });
-        };
+    <section class="section" aria-labelledby="sampleQuoteHeading"><div class="container"><article class="quote-card"><p class="section-kicker">Illustrative sample · not a real testimonial</p><h2 id="sampleQuoteHeading">“Every strong idea deserves a clear route from submission to thoughtful review.”</h2><p>This is product-direction copy, not a customer quote or a claim about real platform users.</p></article></div></section>
 
-        // Intersection Observer for animations
-        const observerOptions = {
-            threshold: 0.1
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    if (entry.target.classList.contains('stats-section')) {
-                        animateStats();
-                    }
-                }
-            });
-        }, observerOptions);
+    <section class="section">
+      <div class="container"><div class="callout"><div><p class="section-kicker">Start with a real opportunity</p><h2>Bring your next idea to the stage.</h2><p>Use the existing demo portals to create a challenge, submit a project and test the judging flow. Demo data stays in this browser and is not shared.</p></div><a class="btn btn-primary btn-large" href="competitions.html">Explore the board <span aria-hidden="true">↗</span></a></div></div>
+    </section>
+  </main>
 
-        document.querySelectorAll('.animate-on-scroll, .stats-section').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Navbar scroll effect
-        window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-    </script>
+  <footer class="footer"><div class="container footer-content"><a class="logo" href="index.html"><span class="logo-symbol" aria-hidden="true">S</span><span class="logo-text">SAARATHI</span></a><p class="footer-text">A local demo for competition discovery, submissions and review.</p><nav class="footer-links" aria-label="Footer navigation"><a href="competitions.html">Competitions</a><a href="login-student.html">Students</a><a href="login-school.html">Institutions</a><a href="login-judge.html">Judges</a><a href="leaderboard.html">Leaderboard</a><a href="winner.html">Winners</a></nav><p class="copyright">Demo data is stored in this browser; it is not cloud-synced.</p></div></footer>
+  <script src="script.js"></script>
+  <script>loadFeaturedCompetitions();</script>
 </body>
 </html>

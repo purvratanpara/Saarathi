@@ -1,66 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>School Login - CompeteHub</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080d1c"><meta name="description" content="Institution sign in and registration for the Saarathi demo."><title>Institution portal — Saarathi</title><link rel="stylesheet" href="style.css"></head>
 <body class="login-page">
-    <div class="login-card">
-        <div class="login-icon">&#127979;</div>
-        <h2>School Portal</h2>
-        <p>Manage competitions and track student participation</p>
-        
-        <div class="auth-tabs">
-            <button class="auth-tab active" onclick="showTab('login')">Login</button>
-            <button class="auth-tab" onclick="showTab('signup')">Sign Up</button>
-        </div>
-        
-        <form id="loginForm" onsubmit="return handleSchoolLogin(event)">
-            <input type="email" id="loginEmail" placeholder="Email Address" autocomplete="email" required>
-            <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required>
-            <button type="submit">Login to Dashboard</button>
-        </form>
-        
-        <form id="signupForm" style="display: none;" onsubmit="return handleSchoolSignup(event)">
-            <input type="text" id="signupName" placeholder="School / Organization Name" required>
-            <input type="email" id="signupEmail" placeholder="Official Email Address" autocomplete="email" required>
-            <input type="password" id="signupPassword" placeholder="Password (min 4 characters)" minlength="4" required>
-            <input type="password" id="signupConfirm" placeholder="Confirm Password" required>
-            <button type="submit">Register School</button>
-        </form>
-        
-        <a href="index.html" class="back-link">&larr; Back to Home</a>
-    </div>
-
-    <script src="script.js"></script>
-    <script>
-        function showTab(tab) {
-            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
-            document.querySelector(`.auth-tab:${tab === 'login' ? 'first-child' : 'last-child'}`).classList.add('active');
-            document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
-            document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
-        }
-        
-        function handleSchoolLogin(e) {
-            e.preventDefault();
-            const email = document.getElementById('loginEmail').value.trim();
-            const password = document.getElementById('loginPassword').value;
-            loginUser(email, password, 'school');
-            return false;
-        }
-        
-        function handleSchoolSignup(e) {
-            e.preventDefault();
-            const name = document.getElementById('signupName').value.trim();
-            const email = document.getElementById('signupEmail').value.trim();
-            const password = document.getElementById('signupPassword').value;
-            const confirm = document.getElementById('signupConfirm').value;
-            signupUser(name, email, password, confirm, 'school');
-            return false;
-        }
-    </script>
+  <a class="skip-link" href="#loginForm">Skip to sign in</a>
+  <main class="auth-layout">
+    <aside class="auth-showcase"><a class="auth-brand" href="index.html"><span class="logo-symbol" aria-hidden="true">S</span> SAARATHI</a><div class="auth-showcase-copy"><p class="eyebrow">Institution portal</p><h1>Turn a great brief into a <span class="gradient-text">shared challenge.</span></h1><p>Set a deadline, publish an opportunity and keep every student submission organized.</p></div><div class="auth-visual" aria-label="Institution competition setup"><p class="auth-visual-title">Competition setup</p><div class="auth-visual-row"><span>Write the challenge brief</span><strong>01</strong></div><div class="auth-visual-row"><span>Choose a closing date</span><strong>02</strong></div><div class="auth-visual-row"><span>Review incoming work</span><strong>03</strong></div></div><p class="auth-disclaimer">Demo only: credentials and competition data stay in this browser. Never reuse a real password.</p></aside>
+    <section class="login-card" aria-labelledby="portalTitle">
+      <span class="login-icon" aria-hidden="true">IN</span><h2 id="portalTitle">Institution portal</h2><p>Sign in to manage local demo competitions, or create an institution account.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Choose sign-in or registration"><button class="auth-tab active" type="button" role="tab" aria-selected="true" aria-controls="loginForm" onclick="showTab('login')">Sign in</button><button class="auth-tab" type="button" role="tab" aria-selected="false" aria-controls="signupForm" onclick="showTab('signup')">Create account</button></div>
+      <form id="loginForm" onsubmit="return handleSchoolLogin(event)"><label class="sr-only" for="loginEmail">Institution email</label><input type="email" id="loginEmail" name="email" placeholder="Institution email" autocomplete="email" required><label class="sr-only" for="loginPassword">Password</label><div class="password-wrap"><input type="password" id="loginPassword" name="password" placeholder="Password" autocomplete="current-password" required><button class="password-toggle" type="button" data-toggle-password="loginPassword" aria-label="Show password">Show</button></div><button type="submit">Sign in to institution portal</button></form>
+      <form id="signupForm" style="display:none" aria-hidden="true" onsubmit="return handleSchoolSignup(event)"><label class="sr-only" for="signupName">Institution name</label><input type="text" id="signupName" name="organization" placeholder="School or organization name" autocomplete="organization" required><label class="sr-only" for="signupEmail">Official email address</label><input type="email" id="signupEmail" name="email" placeholder="Official email address" autocomplete="email" required><label class="sr-only" for="signupPassword">Password (at least 4 characters)</label><div class="password-wrap"><input type="password" id="signupPassword" name="new-password" placeholder="Password (min. 4 characters)" minlength="4" autocomplete="new-password" required><button class="password-toggle" type="button" data-toggle-password="signupPassword" aria-label="Show password">Show</button></div><label class="sr-only" for="signupConfirm">Confirm password</label><input type="password" id="signupConfirm" name="confirm-password" placeholder="Confirm password" autocomplete="new-password" required><button type="submit">Register institution</button></form>
+      <a href="index.html" class="back-link">← Back to Saarathi</a>
+    </section>
+  </main>
+  <script src="script.js"></script>
+  <script>
+    function showTab(tab) {
+      const isLogin = tab === 'login';
+      document.querySelectorAll('.auth-tab').forEach((button, index) => button.setAttribute('aria-selected', String(index === (isLogin ? 0 : 1))));
+      document.getElementById('loginForm').style.display = isLogin ? 'flex' : 'none';
+      document.getElementById('signupForm').style.display = isLogin ? 'none' : 'flex';
+      document.getElementById('loginForm').setAttribute('aria-hidden', String(!isLogin));
+      document.getElementById('signupForm').setAttribute('aria-hidden', String(isLogin));
+    }
+    function handleSchoolLogin(event) { event.preventDefault(); loginUser(document.getElementById('loginEmail').value.trim(), document.getElementById('loginPassword').value, 'school'); return false; }
+    function handleSchoolSignup(event) { event.preventDefault(); signupUser(document.getElementById('signupName').value.trim(), document.getElementById('signupEmail').value.trim(), document.getElementById('signupPassword').value, document.getElementById('signupConfirm').value, 'school'); return false; }
+  </script>
 </body>
 </html>
